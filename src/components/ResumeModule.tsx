@@ -5,11 +5,10 @@ import {
 } from "lucide-react";
 
 export default function ResumeModule() {
-  const resumeUrl = "/Danny_Bermudez_Resume_Revised (6).pdf";
+  const resumeUrl = "/Danny_Bermudez_Resume.pdf";
 
   return (
     <div className="space-y-6 text-slate-200">
-      {/* Top Action Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-soc-card border border-soc-border p-6 rounded-xl gap-4 shadow-xl">
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center space-x-2">
@@ -17,7 +16,7 @@ export default function ResumeModule() {
             <span>Curriculum Vitae</span>
           </h1>
           <p className="text-slate-400 text-sm mt-1">
-            Danny Bermudez — Cybersecurity Engineer & Detection Specialist
+            Danny Bermudez — Detection Engineer & SOC Operations Specialist
           </p>
         </div>
 
@@ -33,9 +32,7 @@ export default function ResumeModule() {
         </div>
       </div>
 
-      {/* Styled Native Resume Document View */}
       <div className="bg-soc-card border border-soc-border p-6 sm:p-10 rounded-xl space-y-8 shadow-2xl">
-        {/* Header Summary */}
         <section className="border-b border-soc-border/60 pb-6">
           <h2 className="text-xl font-bold text-white">Danny Bermudez</h2>
           <p className="text-soc-cyan font-mono text-xs mt-1">
@@ -43,31 +40,46 @@ export default function ResumeModule() {
           </p>
         </section>
 
-        {/* Technical Skills */}
         <section className="space-y-3">
           <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">
             Technical Skills
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
             <div className="bg-black/40 p-3 rounded border border-soc-border/60">
-              <span className="text-soc-cyan">Detection & SIEM:</span> Elastic Security, Kibana, Microsoft Defender, AWS GuardDuty, KQL, EQL, Sysmon, Sigma, MITRE ATT&CK
+              <span className="text-soc-cyan">Detection & SIEM:</span> Elastic Security, Kibana, Splunk SPL, Sysmon, KQL, EQL, Sigma, MITRE ATT&CK, synthetic telemetry
             </div>
             <div className="bg-black/40 p-3 rounded border border-soc-border/60">
-              <span className="text-soc-cyan">Cloud & DevOps:</span> AWS (CloudTrail, IAM, CLI), Docker, PostgreSQL, Firebase, CI/CD, GitHub Actions
+              <span className="text-soc-cyan">Cloud & IR:</span> AWS CloudTrail, GuardDuty, IAM, CLI; NIST SP 800-61 incident reporting
             </div>
             <div className="bg-black/40 p-3 rounded border border-soc-border/60">
               <span className="text-soc-cyan">Languages & Scripting:</span> Python, JavaScript/TypeScript, Bash, PowerShell, SQL
             </div>
             <div className="bg-black/40 p-3 rounded border border-soc-border/60">
-              <span className="text-soc-cyan">Development & Systems:</span> React, Next.js, Node.js, Express, REST APIs, Git, Linux/Windows Internals
+              <span className="text-soc-cyan">Development & Systems:</span> React, Node.js, REST APIs, Git, Linux/Windows, GitHub Actions
             </div>
             <div className="bg-black/40 p-3 rounded border border-soc-border/60 sm:col-span-2">
-              <span className="text-soc-cyan">Compliance & Frameworks:</span> NIST CSF 2.0, NIST SP 800-53/800-61, ISO 27001, OWASP Top 10
+              <span className="text-soc-cyan">Frameworks:</span> MITRE ATT&CK, NIST CSF 2.0, NIST SP 800-61, ISO 27001, OWASP Top 10
             </div>
           </div>
         </section>
 
-        {/* Professional Experience */}
+        <section className="space-y-3">
+          <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">
+            Featured Labs (Detection Engineering)
+          </h3>
+          <ul className="list-disc list-inside text-xs text-slate-300 space-y-1.5">
+            <li>
+              <span className="text-white font-semibold">Blackridge SIEM Lab</span> — Interactive SOC training app with synthetic Windows/Sysmon, Cowrie, and Palo Alto events; search, correlation, MITRE mapping, and reporting (live).
+            </li>
+            <li>
+              <span className="text-white font-semibold">Splunk SOC Operations Lab</span> — 15 SPL detections and operational dashboards for triage and false-positive tuning.
+            </li>
+            <li>
+              <span className="text-white font-semibold">Elastic SIEM Attack Lab</span> — Multi-stage attack simulation with KQL/EQL detections mapped to MITRE ATT&CK.
+            </li>
+          </ul>
+        </section>
+
         <section className="space-y-6">
           <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">
             Professional Experience
@@ -75,104 +87,62 @@ export default function ResumeModule() {
 
           <div className="space-y-5">
             <div>
-              <div className="flex justify-between text-sm">
-                <span className="font-bold text-white">Security Operations Center Operator — Amazon (contracted through SIS)</span>
+              <div className="flex justify-between text-sm gap-2 flex-wrap">
+                <span className="font-bold text-white">Emergency Response Operator — Amazon (via SIS)</span>
                 <span className="font-mono text-soc-cyan text-xs">June 2023 – Present</span>
               </div>
               <ul className="list-disc list-inside text-xs text-slate-300 mt-2 space-y-1">
-                <li>Triaged 50-80+ security events per shift across 150+ facilities, maintaining 100% SLA compliance with average MTTD under 5 minutes and MTTR under 15 minutes.</li>
-                <li>Improved alert triage accuracy by analyzing access control telemetry, video surveillance data, and system logs, escalating only verified high-severity threats.</li>
-                <li>Translated technical findings into actionable risk assessments for site security managers and engineering teams, driving organizational threat awareness.</li>
-                <li>Mentored new SOC operators on triage procedures and detection rule interpretation.</li>
+                <li>Coordinate response to 2,000+ emergency and security incidents annually in a 24x7 operations environment against strict processing-time targets.</li>
+                <li>Escalate high-severity events per procedure; document actions with timestamps; wrote 2 procedure docs and trained 5 operators.</li>
+                <li>Administer badge access (Lenel OnGuard) and camera systems; built a Python attention-flash utility for mon tool.</li>
               </ul>
             </div>
 
             <div>
-              <div className="flex justify-between text-sm">
+              <div className="flex justify-between text-sm gap-2 flex-wrap">
                 <span className="font-bold text-white">Cybersecurity Developer (Work-Study) — Purdue University Global</span>
                 <span className="font-mono text-soc-cyan text-xs">May 2026 – Present</span>
               </div>
               <ul className="list-disc list-inside text-xs text-slate-300 mt-2 space-y-1">
-                <li>Diagnosed and resolved 20+ lab environment issues per semester, reducing student downtime by about 40%, while authoring custom KQL/EQL detection rules for student labs.</li>
-                <li>Served as Tier 2/3 technical escalation point for virtual lab infrastructure, maintaining high system availability.</li>
+                <li>Develop and refine KQL/EQL detection rules (SSH brute force, phishing, suspicious process execution) mapped to MITRE ATT&CK.</li>
+                <li>Built and supported 23 CTF challenges and 10 tabletop exercises for 450+ students (91% positive feedback).</li>
               </ul>
             </div>
 
             <div>
-              <div className="flex justify-between text-sm">
+              <div className="flex justify-between text-sm gap-2 flex-wrap">
                 <span className="font-bold text-white">Software Engineer — Innocelf, LLC</span>
                 <span className="font-mono text-soc-cyan text-xs">Feb 2022 – May 2023</span>
               </div>
               <ul className="list-disc list-inside text-xs text-slate-300 mt-2 space-y-1">
-                <li>Built secure web applications across 10+ production deployments (Python, React, Node.js, SQL), embedding RBAC, MFA, and OWASP Top 10 defenses into release workflows.</li>
-                <li>Implemented automated secrets scanning (.env/.gitignore pipelines) across 15+ repositories and led security requirements gathering for 5 client engagements.</li>
+                <li>Built secure web apps with RBAC, MFA, and OWASP Top 10 defenses; performed manual appsec assessments on auth, APIs, and session handling.</li>
               </ul>
             </div>
 
             <div>
-              <div className="flex justify-between text-sm">
-                <span className="font-bold text-white">Software Engineer — Freelance / Self-Employed</span>
-                <span className="font-mono text-soc-cyan text-xs">Aug 2019 – Feb 2022</span>
+              <div className="flex justify-between text-sm gap-2 flex-wrap">
+                <span className="font-bold text-white">Asset Protection / Loss Prevention — Nordstrom & Ross Stores</span>
+                <span className="font-mono text-soc-cyan text-xs">2016 – 2023</span>
               </div>
               <ul className="list-disc list-inside text-xs text-slate-300 mt-2 space-y-1">
-                <li>Developed 12+ custom full-stack web applications with robust SQL input validation and secure authentication workflows, achieving 99.9% application uptime.</li>
-                <li>Designed database schemas and optimized queries for 12 client applications, reducing average query time from 200ms to 45ms.</li>
-              </ul>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-sm">
-                <span className="font-bold text-white">Asset Protection Agent — Nordstrom</span>
-                <span className="font-mono text-soc-cyan text-xs">June 2019 – May 2023</span>
-              </div>
-              <ul className="list-disc list-inside text-xs text-slate-300 mt-2 space-y-1">
-                <li>Conducted surveillance and investigations, resolving 150+ theft incidents in 2022; earned the Most Apprehensions Award for detection and response performance.</li>
-                <li>Trained and mentored 3+ team members and delivered security awareness training to staff; named team MVP (2022) for performance and teamwork.</li>
-              </ul>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-sm">
-                <span className="font-bold text-white">Senior Loss Prevention Agent — Ross Stores</span>
-                <span className="font-mono text-soc-cyan text-xs">May 2016 – June 2019</span>
-              </div>
-              <ul className="list-disc list-inside text-xs text-slate-300 mt-2 space-y-1">
-                <li>Led 50+ internal and external theft investigations across 4 retail locations, directly recovering $85K+ in stolen merchandise.</li>
-                <li>Mentored teams on evidence collection procedures, bringing investigative rigor to digital security operations.</li>
+                <li>Investigated 150+ incidents (Nordstrom) correlating CCTV, POS, and behavioral indicators; Most Apprehensions Award / Team MVP 2022.</li>
+                <li>Led 50+ investigations across 3 stores (Ross); recovered $85K+; built repeat-offender intel with local police.</li>
               </ul>
             </div>
           </div>
         </section>
 
-        {/* Military Experience */}
-        <section className="space-y-3 border-t border-soc-border/60 pt-6">
-          <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">
-            Military Experience
-          </h3>
-          <div>
-            <div className="flex justify-between text-sm">
-              <span className="font-bold text-white">Systems Maintenance Technician — U.S. Navy</span>
-              <span className="font-mono text-soc-cyan text-xs">Mar 2014 – May 2016</span>
-            </div>
-            <ul className="list-disc list-inside text-xs text-slate-300 mt-2 space-y-1">
-              <li>Maintained and troubleshot mission-critical shipboard combat and electronic systems, achieving 95%+ system uptime in high-availability operational environments.</li>
-              <li>Diagnosed hardware and network issues across fiber/copper infrastructure and performed preventive maintenance to ensure continuous operational readiness.</li>
-            </ul>
-          </div>
-        </section>
-
-        {/* Certifications & Education */}
         <section className="space-y-3 border-t border-soc-border/60 pt-6">
           <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">
             Education & Certifications
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div className="bg-black/40 p-3 rounded border border-soc-border/60">
-              <p className="font-bold text-white">CompTIA Security+ CE</p>
+              <p className="font-bold text-white">CompTIA Security+ CE · Fortinet NSE 3</p>
             </div>
             <div className="bg-black/40 p-3 rounded border border-soc-border/60">
               <div className="font-bold text-white">B.S. Cybersecurity — Purdue University Global</div>
-              <p className="text-slate-400 text-[11px] mt-0.5">GPA: 3.98 | Expected Graduation: Jan 2027</p>
+              <p className="text-slate-400 text-[11px] mt-0.5">GPA: 3.98 | Expected Jan 2027</p>
             </div>
           </div>
         </section>

@@ -340,8 +340,8 @@ function OverviewModule({
           {
             id: "resume",
             title: "Curriculum Vitae",
-            desc: "View and download my verified resume detailing 100% SLA compliance, sub-5 min MTTD benchmarks, certifications, and technical proficiencies.",
-            impactMetric: "Sub-5 min MTTD, Sub-15 min MTTR, 100% SLA compliance across 150+ facilities.",
+            desc: "View and download the resume: 24×7 operations, KQL/EQL detection work, SIEM labs (Blackridge, Splunk, Elastic), and investigation experience.",
+            impactMetric: "2,000+ incidents/year in 24×7 ops · procedure docs · trained 5 operators · KQL/EQL + SIEM labs.",
             badge: "Resume",
             color: "border-soc-emerald/40 hover:border-soc-emerald",
           },

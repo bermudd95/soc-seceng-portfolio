@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Cloud, CheckCircle2, ArrowRight, RotateCcw, ExternalLink } from "lucide-react";
+import { Cloud, CheckCircle2, ArrowRight, RotateCcw, ExternalLink, FileText } from "lucide-react";
 
 export default function AWSIRModule() {
   const [activeStep, setActiveStep] = useState(0);
@@ -7,15 +7,18 @@ export default function AWSIRModule() {
   const STEPS = [
     {
       title: "1. GuardDuty Alert Ingestion",
-      detail: "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration detected on CloudTrail logs.",
+      detail:
+        "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration finding raised against an EC2 instance role. Initial triage confirmed the finding was not a false positive.",
     },
     {
-      title: "2. CloudTrail JSON Telemetry Correlation",
-      detail: "Identified anomalous API call `GetCallerIdentity` followed by `CreateAccessKey` from IP 198.51.100.45.",
+      title: "2. CloudTrail Correlation & Timeline",
+      detail:
+        "Correlated GuardDuty with CloudTrail JSON. Sequence: GetCallerIdentity → CreateAccessKey from anomalous IP, followed by reconnaissance API calls outside normal baseline.",
     },
     {
       title: "3. Containment & Remediation",
-      detail: "Applied inline deny policy to compromised IAM role, revoked active sessions, and rotated secrets via AWS CLI.",
+      detail:
+        "Applied inline deny on the compromised role, revoked active sessions, rotated access keys, and documented IOCs + MITRE ATT&CK mapping in a formal incident report.",
     },
   ];
 
@@ -23,17 +26,18 @@ export default function AWSIRModule() {
     <div className="space-y-6">
       <div className="bg-soc-card border border-soc-border p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-        <h2 className="text-xl font-bold text-white flex items-center space-x-2 mb-2 font-mono">
-          <Cloud className="w-5 h-5 text-soc-cyan" />
-          <span>AWS GuardDuty & CloudTrail Incident Response</span>
-        </h2>
-        <p className="text-slate-400 text-sm">
-          Interactive forensic investigation flow simulating IAM credential theft and immediate CLI mitigation.
-        </p>
+          <h2 className="text-xl font-bold text-white flex items-center space-x-2 mb-2 font-mono">
+            <Cloud className="w-5 h-5 text-soc-cyan" />
+            <span>AWS GuardDuty & CloudTrail Incident Response</span>
+          </h2>
+          <p className="text-slate-400 text-sm max-w-2xl">
+            End-to-end cloud IR lab: GuardDuty finding → CloudTrail correlation → containment → formal
+            incident report with IOCs, timeline, and MITRE ATT&CK mapping.
+          </p>
         </div>
-                      <div className="">
+        <div className="flex flex-col sm:flex-row gap-2">
           <a
-            href="https://github.com/bermudd95/mobile-threat-triage"
+            href="https://github.com/bermudd95/aws-cloudtrail-guardduty-incident-response"
             target="_blank"
             rel="noreferrer"
             className="flex items-center space-x-2 bg-soc-bg border border-soc-border hover:border-soc-cyan px-3 py-2 rounded-lg font-mono text-xs text-slate-300 hover:text-white transition-colors"
@@ -41,13 +45,23 @@ export default function AWSIRModule() {
             <ExternalLink className="w-3.5 h-3.5 text-soc-cyan" />
             <span>GitHub Repository</span>
           </a>
+          <a
+            href="https://github.com/bermudd95/aws-cloudtrail-guardduty-incident-response/blob/main/INCIDENT-REPORT.md"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center space-x-2 bg-soc-bg border border-soc-border hover:border-soc-emerald px-3 py-2 rounded-lg font-mono text-xs text-slate-300 hover:text-white transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5 text-soc-emerald" />
+            <span>Incident Report</span>
+          </a>
         </div>
       </div>
 
-
       <div className="bg-soc-card border border-soc-border p-6 rounded-xl space-y-6">
         <div className="flex items-center justify-between pb-4 border-b border-soc-border/60 font-mono text-xs">
-          <span className="text-slate-400">INVESTIGATION_PROGRESS: STEP {activeStep + 1} OF {STEPS.length}</span>
+          <span className="text-slate-400">
+            INVESTIGATION_PROGRESS: STEP {activeStep + 1} OF {STEPS.length}
+          </span>
           <button
             onClick={() => setActiveStep(0)}
             className="flex items-center space-x-1 text-slate-400 hover:text-white transition"
@@ -93,6 +107,23 @@ export default function AWSIRModule() {
             <span>Execute Next Response Phase</span>
             <ArrowRight className="w-4 h-4" />
           </button>
+        )}
+
+        {activeStep === STEPS.length - 1 && (
+          <div className="pt-2 border-t border-soc-border/60">
+            <p className="text-xs text-slate-400 font-mono mb-3">
+              Full write-up available in the repository: executive summary, IOCs, timeline, ATT&CK mapping, and evidence index.
+            </p>
+            <a
+              href="https://github.com/bermudd95/aws-cloudtrail-guardduty-incident-response/blob/main/INCIDENT-REPORT.md"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center space-x-2 text-xs font-mono text-soc-emerald hover:underline"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>View INCIDENT-REPORT.md</span>
+            </a>
+          </div>
         )}
       </div>
     </div>

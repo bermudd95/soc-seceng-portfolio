@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Activity, ShieldAlert, ExternalLink, Globe, Search, RefreshCw, Cpu } from 'lucide-react';
+import { Activity, ExternalLink, Globe, Search, Cpu } from 'lucide-react';
 
 interface ThreatFeedItem {
   cveId: string;
@@ -92,31 +92,34 @@ export default function ApexIntelModule() {
           </div>
           <h2 className="text-xl font-bold text-white">ApexIntel Threat Intelligence Engine</h2>
           <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-            Real-time Threat Intelligence aggregation ingesting CISA Known Exploited Vulnerabilities (KEV), FIRST EPSS probability scores, and IOC telemetry feeds.
+            Vite/React CTI aggregator that unifies CISA KEV and FIRST EPSS signals into actionable
+            objects, with risk-threshold evaluation and detection-rule generation (KQL / Sigma).
           </p>
         </div>
-                <div className="flex items-center space-x-3">
-                  <a
-                    href="https://github.com/bermudd95/mobile-threat-triage"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center space-x-2 bg-soc-bg border border-soc-border hover:border-soc-cyan px-3 py-2 rounded-lg font-mono text-xs text-slate-300 hover:text-white transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5 text-soc-cyan" />
-                    <span>GitHub Repository</span>
-                  </a>
-                </div>
-        <div className="flex items-center space-x-2 bg-soc-bg border border-soc-border px-3 py-2 rounded-lg font-mono text-xs">
-          <Globe className="w-4 h-4 text-soc-amber" />
-          <span className="text-slate-300">Feed Status:</span>
-          <span className="text-soc-amber font-bold">CISA KEV Sync Active</span>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <a
+            href="https://github.com/bermudd95/apex-intel"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center space-x-2 bg-soc-bg border border-soc-border hover:border-soc-cyan px-3 py-2 rounded-lg font-mono text-xs text-slate-300 hover:text-white transition-colors"
+          >
+            <ExternalLink className="w-3.5 h-3.5 text-soc-cyan" />
+            <span>GitHub Repository</span>
+          </a>
+          <a
+            href="https://apex-intel-delta.vercel.app"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center space-x-2 bg-soc-bg border border-soc-border hover:border-soc-amber px-3 py-2 rounded-lg font-mono text-xs text-slate-300 hover:text-white transition-colors"
+          >
+            <Globe className="w-3.5 h-3.5 text-soc-amber" />
+            <span>Live Demo</span>
+          </a>
         </div>
       </div>
 
-      {/* Main Grid: Search & Intel Stream + Detailed Intel Card */}
+      {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        {/* Left Column: Search & CVE Feed Selection */}
         <div className="lg:col-span-5 space-y-4">
           <div className="relative">
             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-3" />
@@ -156,7 +159,6 @@ export default function ApexIntelModule() {
           </div>
         </div>
 
-        {/* Right Column: Intel Details Workspace */}
         <div className="lg:col-span-7 bg-soc-card border border-soc-border rounded-xl p-6 flex flex-col justify-between">
           <div>
             <div className="border-b border-soc-border pb-4 mb-4">
@@ -168,7 +170,6 @@ export default function ApexIntelModule() {
               <p className="text-xs text-slate-400 leading-relaxed">{selectedThreat.description}</p>
             </div>
 
-            {/* Metrics Row */}
             <div className="grid grid-cols-3 gap-3 mb-6">
               <div className="bg-soc-bg border border-soc-border p-3 rounded-lg text-center">
                 <div className="text-xs text-slate-500 font-mono">CVSS V3 Score</div>
@@ -184,7 +185,6 @@ export default function ApexIntelModule() {
               </div>
             </div>
 
-            {/* IOC List Section */}
             <div>
               <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Associated Indicators of Compromise (IOCs)</h4>
               <div className="bg-black/80 rounded-lg p-4 font-mono text-xs border border-soc-border space-y-3">
@@ -211,7 +211,7 @@ export default function ApexIntelModule() {
           <div className="mt-6 pt-4 border-t border-soc-border flex items-center justify-between text-xs font-mono text-slate-400">
             <span className="flex items-center space-x-1.5">
               <Cpu className="w-4 h-4 text-soc-amber" />
-              <span>STIX / TAXII 2.1 Format Ready</span>
+              <span>Detection-as-code ready (KQL / Sigma)</span>
             </span>
             <a
               href={`https://nvd.nist.gov/vuln/detail/${selectedThreat.cveId}`}
@@ -224,7 +224,6 @@ export default function ApexIntelModule() {
             </a>
           </div>
         </div>
-
       </div>
     </div>
   );

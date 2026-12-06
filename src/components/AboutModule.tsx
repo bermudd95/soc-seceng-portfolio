@@ -21,13 +21,13 @@ export default function AboutModule() {
               <span>OPERATOR PROFILE // DANNY BERMUDEZ</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Detection Engineer & SOC Operations Specialist
+              Investigator · Fraud & Insider Risk · Security Operations
             </h1>
             <p className="text-slate-400 text-sm mt-1 flex items-center gap-2">
               <MapPin className="w-4 h-4 text-soc-cyan" />
               <span>Mountlake Terrace, WA</span>
               <span className="text-slate-600">•</span>
-              <span className="text-soc-cyan font-mono">SOC Operations & Detection Engineering</span>
+              <span className="text-soc-cyan font-mono">Investigations · LP · Security Operations</span>
             </p>
           </div>
 
@@ -46,18 +46,40 @@ export default function AboutModule() {
         </div>
 
         <p className="text-slate-300 leading-relaxed text-sm sm:text-base max-w-4xl">
-          Cybersecurity professional bridging 24×7 security operations, investigation work, and software engineering.
-          Builds detection content (KQL/EQL/SPL), interactive SIEM training labs, and secure application controls.
-          Foundation in U.S. Navy systems maintenance and multi-year asset protection investigations informs how I
-          triage, document, and harden detection workflows.
+          Loss-prevention investigator and security operations professional. Seven years correlating CCTV, POS,
+          and behavioral evidence into case files for legal, HR, and law enforcement; three-plus years coordinating
+          24×7 emergency and security incidents. Portfolio labs practice multi-source digital correlation, leads vs
+          verified findings, timelines, and formal reports—supporting investigator, fraud, and insider-risk roles.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-soc-card border border-soc-border p-6 rounded-xl space-y-4">
+          <div className="flex items-center space-x-3 text-purple-400 font-bold font-mono text-sm border-b border-soc-border/40 pb-3">
+            <Search className="w-5 h-5 text-purple-400" />
+            <span>01 // INVESTIGATIONS & ASSET PROTECTION</span>
+          </div>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Nordstrom Asset Protection Agent and Ross Stores Senior Loss Prevention Agent. Investigated incidents by
+            correlating CCTV, POS logs, and behavioral indicators; prepared evidence packages for HR, legal, and law
+            enforcement. Recovered $85K+ in losses and co-developed a repeat-offender intelligence program with local police.
+          </p>
+          <ul className="space-y-2 text-xs text-slate-400 font-mono pt-2">
+            <li className="flex items-center space-x-2">
+              <CheckCircle2 className="w-4 h-4 text-soc-emerald" />
+              <span>150+ investigations in 2022 — Most Apprehensions Award; Team MVP</span>
+            </li>
+            <li className="flex items-center space-x-2">
+              <CheckCircle2 className="w-4 h-4 text-soc-emerald" />
+              <span>$85K+ recovered; reverse negative shrink at 3 stores</span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="bg-soc-card border border-soc-border p-6 rounded-xl space-y-4">
           <div className="flex items-center space-x-3 text-soc-cyan font-bold font-mono text-sm border-b border-soc-border/40 pb-3">
             <Shield className="w-5 h-5 text-soc-cyan" />
-            <span>01 // SECURITY OPERATIONS</span>
+            <span>02 // SECURITY OPERATIONS</span>
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">
             As an Emergency Response Operator at Amazon (via SIS), I coordinate response to emergency and security
@@ -84,13 +106,12 @@ export default function AboutModule() {
         <div className="bg-soc-card border border-soc-border p-6 rounded-xl space-y-4">
           <div className="flex items-center space-x-3 text-soc-emerald font-bold font-mono text-sm border-b border-soc-border/40 pb-3">
             <FileCode2 className="w-5 h-5 text-soc-emerald" />
-            <span>02 // DETECTION & SECDEV</span>
+            <span>03 // LABS & DETECTION PRACTICE</span>
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">
-            At Purdue University Global, develop and refine KQL/EQL detection rules (SSH brute force, phishing,
-            suspicious process execution) mapped to MITRE ATT&CK. Independently built 23 cloud-hosted CTF challenges
-            and 10 tabletop exercises for 450+ students (91% positive feedback). Prior software engineering work
-            embedded RBAC, MFA, and OWASP Top 10 controls into production apps.
+            Academic and portfolio work: KQL/EQL practice mapped to MITRE ATT&CK; SIEM labs (Blackridge, Splunk, Elastic);
+            CTF and tabletop support for students. Software background with RBAC, MFA, and OWASP-oriented controls.
+            Labs support investigation timelines—not a claim of production detection engineering tenure.
           </p>
           <ul className="space-y-2 text-xs text-slate-400 font-mono pt-2">
             <li className="flex items-center space-x-2">
@@ -104,28 +125,6 @@ export default function AboutModule() {
             <li className="flex items-center space-x-2">
               <CheckCircle2 className="w-4 h-4 text-soc-emerald" />
               <span>Blackridge, Splunk, and Elastic SIEM portfolio labs</span>
-            </li>
-          </ul>
-        </div>
-
-        <div className="bg-soc-card border border-soc-border p-6 rounded-xl space-y-4">
-          <div className="flex items-center space-x-3 text-purple-400 font-bold font-mono text-sm border-b border-soc-border/40 pb-3">
-            <Search className="w-5 h-5 text-purple-400" />
-            <span>03 // INVESTIGATIONS & ASSET PROTECTION</span>
-          </div>
-          <p className="text-sm text-slate-300 leading-relaxed">
-            Nordstrom Asset Protection Agent and Ross Stores Senior Loss Prevention Agent. Investigated incidents by
-            correlating CCTV, POS logs, and behavioral indicators; prepared evidence packages for HR, legal, and law
-            enforcement. Recovered $85K+ in losses and co-developed a repeat-offender intelligence program with local police.
-          </p>
-          <ul className="space-y-2 text-xs text-slate-400 font-mono pt-2">
-            <li className="flex items-center space-x-2">
-              <CheckCircle2 className="w-4 h-4 text-soc-emerald" />
-              <span>150+ investigations in 2022 — Most Apprehensions Award; Team MVP</span>
-            </li>
-            <li className="flex items-center space-x-2">
-              <CheckCircle2 className="w-4 h-4 text-soc-emerald" />
-              <span>$85K+ recovered; reverse negative shrink at 3 stores</span>
             </li>
           </ul>
         </div>
@@ -160,7 +159,14 @@ export default function AboutModule() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
           <div className="bg-black/40 border border-soc-border/60 p-4 rounded-lg space-y-2">
-            <h3 className="text-sm font-bold text-soc-cyan font-mono">Detection & SIEM</h3>
+            <h3 className="text-sm font-bold text-purple-400 font-mono">Investigations & Ops</h3>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Case documentation, CCTV/POS correlation, Lenel OnGuard, evidence packages, report writing.
+            </p>
+          </div>
+
+          <div className="bg-black/40 border border-soc-border/60 p-4 rounded-lg space-y-2">
+            <h3 className="text-sm font-bold text-soc-cyan font-mono">Detection & SIEM (labs)</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
               Elastic Security, Kibana, Splunk SPL, Sysmon, KQL, EQL, Sigma, MITRE ATT&CK, synthetic telemetry.
             </p>
@@ -180,17 +186,10 @@ export default function AboutModule() {
             </p>
           </div>
 
-          <div className="bg-black/40 border border-soc-border/60 p-4 rounded-lg space-y-2">
-            <h3 className="text-sm font-bold text-sky-400 font-mono">Development & Systems</h3>
+          <div className="bg-black/40 border border-soc-border/60 p-4 rounded-lg space-y-2 sm:col-span-2">
+            <h3 className="text-sm font-bold text-sky-400 font-mono">Development & Frameworks</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              React, Node.js, REST APIs, Git, Linux/Windows, GitHub Actions.
-            </p>
-          </div>
-
-          <div className="bg-black/40 border border-soc-border/60 p-4 rounded-lg space-y-2 sm:col-span-2 lg:col-span-2">
-            <h3 className="text-sm font-bold text-purple-400 font-mono">Frameworks</h3>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              MITRE ATT&CK, NIST CSF 2.0, NIST SP 800-61, ISO 27001, OWASP Top 10, RBAC / MFA.
+              React, Node.js, Git, Linux/Windows, GitHub Actions · MITRE ATT&CK, NIST CSF 2.0, NIST SP 800-61, ISO 27001, OWASP Top 10.
             </p>
           </div>
         </div>

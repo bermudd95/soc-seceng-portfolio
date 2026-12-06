@@ -378,9 +378,9 @@ function OverviewModule({
           {
             id: "contact",
             title: "Get in Touch",
-            desc: "Send a direct message for job opportunities, technical inquiries, or security project collaborations.",
-            impactMetric: "Direct contact form powered by a serverless email pipeline and encrypted log storage.",
-            badge: "Contact Me",
+            desc: "Email me directly for roles, collaboration, or questions about the labs—opens your mail app (no web form).",
+            impactMetric: "mailto: bermudd95@icloud.com · LinkedIn profile link on Contact tab.",
+            badge: "Contact",
             color: "border-soc-cyan/40 hover:border-soc-cyan",
           },
         ].map((item) => (

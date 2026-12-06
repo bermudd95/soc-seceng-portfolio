@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, ExternalLink, Linkedin } from "lucide-react";
+import { Mail, ExternalLink } from "lucide-react";
 
 const EMAIL = "bermudd95@icloud.com";
 const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Portfolio inquiry")}`;
@@ -32,7 +32,7 @@ export default function ContactModule() {
           <ExternalLink className="w-3.5 h-3.5 opacity-70" />
         </a>
 
-        <p className="text-xs text-slate-500 font-mono mt-4">
+        <p className="text-xs text-slate-500 font-mono mt-4 flex flex-wrap items-center gap-1.5">
           Prefer LinkedIn?{" "}
           <a
             href="https://linkedin.com/in/danny-bermudez-81b704190"
@@ -40,7 +40,9 @@ export default function ContactModule() {
             rel="noopener noreferrer"
             className="text-soc-cyan hover:underline inline-flex items-center gap-1"
           >
-            <Linkedin className="w-3.5 h-3.5" />
+            <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
             danny-bermudez-81b704190
           </a>
         </p>

@@ -18,6 +18,7 @@ import {
   MapPin,
   Briefcase,
   TrendingUp,
+  Network,
 } from "lucide-react";
 
 import AWSIRModule from "./components/AWSIRModule";
@@ -25,6 +26,7 @@ import SIEMSuiteModule from "./components/SIEMSuiteModule";
 import ApexIntelModule from "./components/ApexIntelModule";
 import SentinelGRCModule from "./components/SentinelGRCModule";
 import MobileTriageModule from "./components/MobileTriageModule";
+import CaseFrameModule from "./components/CaseFrameModule";
 import ContactModule from "./components/ContactModule";
 import AboutModule from "./components/AboutModule";
 import ResumeModule from "./components/ResumeModule";
@@ -32,6 +34,7 @@ import ResumeModule from "./components/ResumeModule";
 type ActiveTab =
   | "overview"
   | "about"
+  | "caseframe"
   | "mobile-triage"
   | "aws-ir"
   | "siem-suite"
@@ -55,6 +58,8 @@ export default function App() {
         return <OverviewModule setActiveTab={handleTabChange} />;
       case "about":
         return <AboutModule />;
+      case "caseframe":
+        return <CaseFrameModule />;
       case "mobile-triage":
         return <MobileTriageModule />;
       case "aws-ir":
@@ -77,6 +82,7 @@ export default function App() {
   const navItems = [
     { id: "overview", label: "Overview", icon: Terminal },
     { id: "about", label: "About", icon: User },
+    { id: "caseframe", label: "CaseFrame", icon: Network },
     { id: "mobile-triage", label: "Mobile Triage", icon: Smartphone },
     { id: "aws-ir", label: "AWS IR Lab", icon: Cloud },
     { id: "siem-suite", label: "SIEM Suite", icon: Cpu },
@@ -118,7 +124,7 @@ export default function App() {
                   className={`flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-mono transition ${
                     isActive
                       ? "bg-soc-card text-soc-cyan border border-soc-border shadow-sm"
-                      : "text-slate-400 hover:text-white hover:bg-slate-800/40"
+                      : "text-slate-400 hover:text-white hover:bg-soc-card/50"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -129,58 +135,51 @@ export default function App() {
           </nav>
 
           <button
+            className="lg:hidden p-2 text-slate-400 hover:text-white"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-slate-400 hover:text-white focus:outline-none"
-            aria-label="Toggle Navigation Menu"
+            aria-label="Toggle menu"
           >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
         {isMobileMenuOpen && (
-          <div className="lg:hidden bg-soc-card border-b border-soc-border px-4 py-3 space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => handleTabChange(item.id as ActiveTab)}
-                  className={`w-full flex items-center space-x-3 px-3 py-2 text-sm font-mono rounded-md transition ${
-                    isActive
-                      ? "bg-slate-800 text-soc-cyan border border-soc-border"
-                      : "text-slate-300 hover:bg-slate-800/60"
-                  }`}
-                >
-                  <Icon className="w-4 h-4 text-soc-cyan" />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
+          <div className="lg:hidden border-t border-soc-border bg-soc-bg/95 backdrop-blur-md">
+            <div className="px-4 py-3 space-y-1">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => handleTabChange(item.id as ActiveTab)}
+                    className={`w-full flex items-center space-x-2 px-3 py-2.5 rounded-lg text-sm font-mono transition ${
+                      isActive
+                        ? "bg-soc-card text-soc-cyan border border-soc-border"
+                        : "text-slate-400 hover:text-white hover:bg-soc-card/50"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8 bg-black/60 border border-soc-border rounded-xl p-4 font-mono text-sm shadow-inner">
-          <div className="flex items-center text-soc-cyan space-x-2">
-            <ChevronRight className="w-4 h-4 text-soc-emerald" />
-            <span className="text-slate-400">ACTIVE_MODULE:</span>
-            <span className="text-white font-bold uppercase">{activeTab}</span>
-          </div>
-        </div>
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {renderActiveModule()}
       </main>
 
-      <footer className="border-t border-soc-border bg-soc-card/50 py-6 text-center text-xs text-slate-500 font-mono">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center space-y-2 sm:space-y-0">
-          <div>
-            © {new Date().getFullYear()} Danny Bermudez. Engineered with Vite, React, TailwindCSS & Firebase.
-          </div>
-          <div className="flex items-center space-x-2 text-soc-emerald">
-            <span className="w-2 h-2 rounded-full bg-soc-emerald animate-ping"></span>
-            <span>All Systems Operational</span>
-          </div>
+      <footer className="border-t border-soc-border py-4 mt-auto">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs font-mono text-slate-500">
+          <span>Danny Bermudez · Investigations & Security Operations</span>
+          <span className="flex items-center gap-1">
+            Labs separate leads from findings
+            <ChevronRight className="w-3 h-3" />
+          </span>
         </div>
       </footer>
     </div>
@@ -212,7 +211,8 @@ function OverviewModule({
               </span>
               <span className="text-slate-600">•</span>
               <span className="flex items-center gap-1 text-slate-300">
-                <Briefcase className="w-3.5 h-3.5 text-soc-emerald" /> Open to investigator, fraud, and insider-risk roles
+                <Briefcase className="w-3.5 h-3.5 text-soc-emerald" /> Open to investigator, fraud, Trust
+                & Safety, and SOC analyst roles
               </span>
             </p>
           </div>
@@ -256,8 +256,8 @@ function OverviewModule({
         <p className="text-slate-300 leading-relaxed text-sm sm:text-base max-w-4xl">
           Loss-prevention investigator and security operations professional. I correlate CCTV, POS,
           badge, and system evidence into clear case files—and build labs that practice the same discipline
-          on digital telemetry (leads vs verified findings, timelines, and formal reports). Featured labs:
-          Blackridge converged LP, Splunk shift simulation, AWS identity IR, and phishing risk SQL analytics.
+          on digital telemetry (leads vs verified findings, timelines, and formal reports). Featured work:
+          CaseFrame converged investigations, AWS identity IR, Elastic/SIEM labs, and mobile traffic triage.
         </p>
       </div>
 
@@ -299,7 +299,7 @@ function OverviewModule({
               </div>
               <h3 className="text-sm font-semibold text-white mb-1">Fortinet NSE Level 3</h3>
             </div>
-            <p className="text-xs font-mono text-slate-400 mt-2">Network Security & Threat Landscape Coverage</p>
+            <p className="text-xs font-mono text-slate-400 mt-2">Network Security Operations Focus</p>
           </div>
 
           <div className="p-4 rounded-xl bg-soc-card border border-soc-border hover:border-soc-cyan/40 transition-all flex flex-col justify-between md:col-span-2 lg:col-span-2">
@@ -333,6 +333,14 @@ function OverviewModule({
             desc: "View and download the resume: 24×7 operations, KQL/EQL detection work, SIEM labs (Blackridge, Splunk, Elastic), and investigation experience.",
             impactMetric: "2,000+ incidents/year in 24×7 ops · procedure docs · trained 5 operators · KQL/EQL + SIEM labs.",
             badge: "Resume",
+            color: "border-soc-emerald/40 hover:border-soc-emerald",
+          },
+          {
+            id: "caseframe",
+            title: "CaseFrame — Converged Investigations",
+            desc: "Multi-source case workbench: badge, POS, camera, and notes → timeline, correlation leads, link analysis, disposition, and JSON/Markdown export. Live demo with localStorage persistence.",
+            impactMetric: "Live demo · entity link analysis · outcome notes · evidence packages · Vite + Tailwind.",
+            badge: "Investigations",
             color: "border-soc-emerald/40 hover:border-soc-emerald",
           },
           {

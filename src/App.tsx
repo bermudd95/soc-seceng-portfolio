@@ -95,19 +95,19 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col justify-between text-slate-200 bg-soc-bg">
       <header className="border-b border-soc-border bg-black/50 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-14 sm:h-16">
           <button
             onClick={() => handleTabChange("overview")}
-            className="flex items-center space-x-2 text-left group"
+            className="flex items-center space-x-2 text-left group min-w-0"
           >
-            <div className="p-1.5 bg-soc-card border border-soc-border rounded-lg group-hover:border-soc-emerald transition">
+            <div className="p-1.5 bg-soc-card border border-soc-border rounded-lg group-hover:border-soc-emerald transition shrink-0">
               <Shield className="w-5 h-5 text-soc-emerald" />
             </div>
-            <div>
-              <span className="font-bold text-white tracking-wide block text-sm sm:text-base font-mono">
+            <div className="min-w-0">
+              <span className="font-bold text-white tracking-wide block text-sm sm:text-base font-mono truncate">
                 DANNY BERMUDEZ
               </span>
-              <span className="text-[10px] text-slate-400 font-mono block -mt-1">
+              <span className="text-[10px] text-slate-400 font-mono block -mt-0.5 truncate">
                 INVESTIGATIONS PORTFOLIO
               </span>
             </div>
@@ -144,8 +144,8 @@ export default function App() {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-soc-border bg-soc-bg/95 backdrop-blur-md">
-            <div className="px-4 py-3 space-y-1">
+          <div className="lg:hidden border-t border-soc-border bg-soc-bg/95 backdrop-blur-md max-h-[70vh] overflow-y-auto">
+            <div className="px-3 py-2 space-y-0.5">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
@@ -159,7 +159,7 @@ export default function App() {
                         : "text-slate-400 hover:text-white hover:bg-soc-card/50"
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-4 h-4 shrink-0" />
                     <span>{item.label}</span>
                   </button>
                 );
@@ -169,12 +169,12 @@ export default function App() {
         )}
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
         {renderActiveModule()}
       </main>
 
-      <footer className="border-t border-soc-border py-4 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs font-mono text-slate-500">
+      <footer className="border-t border-soc-border py-3 sm:py-4 mt-auto">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-1 text-xs font-mono text-slate-500">
           <span>Danny Bermudez · Investigations & Security Operations</span>
           <span className="flex items-center gap-1">
             Labs separate leads from findings
@@ -194,25 +194,25 @@ function OverviewModule({
   const resumeUrl = "/Danny_Bermudez_Resume.pdf";
 
   return (
-    <div className="space-y-6">
-      <div className="bg-soc-card border border-soc-border p-6 sm:p-8 rounded-xl shadow-xl space-y-4">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-soc-border/60">
-          <div>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="bg-soc-card border border-soc-border p-4 sm:p-8 rounded-xl shadow-xl space-y-3 sm:space-y-4">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-soc-border/60">
+          <div className="min-w-0">
             <div className="flex items-center space-x-2 text-soc-emerald font-mono text-xs uppercase tracking-wider mb-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-soc-emerald animate-pulse"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-soc-emerald animate-pulse shrink-0"></span>
               <span>Available for Opportunities</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h1 className="text-xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
               Investigator · Fraud & Insider Risk · Security Operations
             </h1>
-            <p className="text-slate-400 text-sm mt-1 flex flex-wrap items-center gap-2 font-mono">
+            <p className="text-slate-400 text-sm mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono leading-snug">
               <span className="flex items-center gap-1 text-soc-cyan">
-                <MapPin className="w-3.5 h-3.5" /> Seattle Area / Remote
+                <MapPin className="w-3.5 h-3.5 shrink-0" /> Seattle Area / Remote
               </span>
-              <span className="text-slate-600">•</span>
+              <span className="text-slate-600 hidden sm:inline">•</span>
               <span className="flex items-center gap-1 text-slate-300">
-                <Briefcase className="w-3.5 h-3.5 text-soc-emerald" /> Open to investigator, fraud, Trust
-                & Safety, and SOC analyst roles
+                <Briefcase className="w-3.5 h-3.5 text-soc-emerald shrink-0" /> Open to investigator,
+                fraud, Trust & Safety, and SOC analyst roles
               </span>
             </p>
           </div>
@@ -253,141 +253,139 @@ function OverviewModule({
           </div>
         </div>
 
-        <p className="text-slate-300 leading-relaxed text-sm sm:text-base max-w-4xl">
+        <p className="text-slate-300 leading-snug text-sm sm:text-base max-w-4xl">
           Loss-prevention investigator and security operations professional. I correlate CCTV, POS,
           badge, and system evidence into clear case files—and build labs that practice the same discipline
           on digital telemetry (leads vs verified findings, timelines, and formal reports). Featured work:
-          CaseFrame converged investigations, AWS identity IR, Elastic/SIEM labs, and mobile traffic triage.
+          CaseFrame, AWS identity IR lab, Elastic/SIEM labs, and mobile traffic triage.
         </p>
       </div>
 
-      <div className="mt-8 space-y-4">
-        <div className="flex items-center gap-2">
-          <h2 className="text-lg font-mono font-bold text-white tracking-wide uppercase">
-            Certifications & Academic Credentials
-          </h2>
-        </div>
+      <div className="mt-4 sm:mt-8 space-y-3 sm:space-y-4">
+        <h2 className="text-base sm:text-lg font-mono font-bold text-white tracking-wide uppercase leading-snug">
+          Certifications & Academic Credentials
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="p-4 rounded-xl bg-soc-card border border-soc-border hover:border-soc-cyan/40 transition-all flex flex-col justify-between">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+          <div className="p-3 sm:p-4 rounded-xl bg-soc-card border border-soc-border hover:border-soc-cyan/40 transition-all flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">CompTIA</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-500/30 bg-emerald-500/10 font-semibold">Active</span>
               </div>
-              <h3 className="text-sm font-semibold text-white mb-1">CompTIA Security+</h3>
+              <h3 className="text-sm font-semibold text-white mb-1 leading-snug">CompTIA Security+</h3>
             </div>
-            <p className="text-xs font-mono text-slate-400 mt-2">Core Security Operations & Threat Management</p>
+            <p className="text-xs font-mono text-slate-400 mt-2 leading-snug">Core Security Operations & Threat Management</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-soc-card border border-soc-border hover:border-soc-cyan/40 transition-all flex flex-col justify-between">
+          <div className="p-3 sm:p-4 rounded-xl bg-soc-card border border-soc-border hover:border-soc-cyan/40 transition-all flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">SkillFront</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-500/30 bg-emerald-500/10 font-semibold">Active</span>
               </div>
-              <h3 className="text-sm font-semibold text-white mb-1">ISO/IEC 27001:2022 Security Associate</h3>
+              <h3 className="text-sm font-semibold text-white mb-1 leading-snug">ISO/IEC 27001:2022 Security Associate</h3>
             </div>
-            <p className="text-xs font-mono text-slate-400 mt-2">ISMS Frameworks, Auditing & Risk Management</p>
+            <p className="text-xs font-mono text-slate-400 mt-2 leading-snug">ISMS Frameworks, Auditing & Risk Management</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-soc-card border border-soc-border hover:border-soc-cyan/40 transition-all flex flex-col justify-between">
+          <div className="p-3 sm:p-4 rounded-xl bg-soc-card border border-soc-border hover:border-soc-cyan/40 transition-all flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Fortinet</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-500/30 bg-emerald-500/10 font-semibold">Active</span>
               </div>
-              <h3 className="text-sm font-semibold text-white mb-1">Fortinet NSE Level 3</h3>
+              <h3 className="text-sm font-semibold text-white mb-1 leading-snug">Fortinet NSE Level 3</h3>
             </div>
-            <p className="text-xs font-mono text-slate-400 mt-2">Network Security Operations Focus</p>
+            <p className="text-xs font-mono text-slate-400 mt-2 leading-snug">Network Security Operations Focus</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-soc-card border border-soc-border hover:border-soc-cyan/40 transition-all flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div className="p-3 sm:p-4 rounded-xl bg-soc-card border border-soc-border hover:border-soc-cyan/40 transition-all flex flex-col justify-between md:col-span-2 lg:col-span-2">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Purdue University Global</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border text-soc-cyan border-soc-cyan/30 bg-soc-cyan/10 font-semibold">3.98 GPA</span>
               </div>
-              <h3 className="text-sm font-semibold text-white mb-1">B.S. in Cybersecurity</h3>
+              <h3 className="text-sm font-semibold text-white mb-1 leading-snug">B.S. in Cybersecurity</h3>
             </div>
-            <p className="text-xs font-mono text-slate-400 mt-2">
+            <p className="text-xs font-mono text-slate-400 mt-2 leading-snug">
               Focus: Network Security, Intrusion Detection, Footprinting & Security Operations • Expected Jan 2027
             </p>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-4 sm:mt-8">
         {[
           {
             id: "about",
             title: "Operator Profile & Background",
-            desc: "Navy systems maintenance, seven years of loss-prevention investigations, and 24×7 emergency response—plus digital correlation labs that separate leads from verified findings.",
-            impactMetric: "LP casework · evidence packages · Amazon ER · converged LP / SIEM labs.",
+            desc: "Navy systems maintenance, loss-prevention investigations, and 24×7 emergency response—plus labs that practice digital correlation and separating leads from findings.",
+            impactMetric: "LP casework · evidence packages · Amazon ER · lab projects on GitHub.",
             badge: "About",
             color: "border-soc-cyan/40 hover:border-soc-cyan",
           },
           {
             id: "resume",
             title: "Curriculum Vitae",
-            desc: "View and download the resume: 24×7 operations, KQL/EQL detection work, SIEM labs (Blackridge, Splunk, Elastic), and investigation experience.",
-            impactMetric: "2,000+ incidents/year in 24×7 ops · procedure docs · trained 5 operators · KQL/EQL + SIEM labs.",
+            desc: "Resume PDF: operations, investigations, and lab work (SIEM, cloud IR, CaseFrame).",
+            impactMetric: "Downloadable PDF on this site · tailored versions used per application.",
             badge: "Resume",
             color: "border-soc-emerald/40 hover:border-soc-emerald",
           },
           {
             id: "caseframe",
             title: "CaseFrame — Converged Investigations",
-            desc: "Multi-source case workbench: badge, POS, camera, and notes → timeline, correlation leads, link analysis, disposition, and JSON/Markdown export. Live demo with localStorage persistence.",
-            impactMetric: "Live demo · entity link analysis · outcome notes · evidence packages · Vite + Tailwind.",
+            desc: "Portfolio case app: badge, POS, camera, and note intake; timeline; correlation and link views as candidate leads; case outcomes; JSON/Markdown export. Synthetic demo data.",
+            impactMetric: "Live demo · localStorage · Vite + Tailwind · not a production case system.",
             badge: "Investigations",
             color: "border-soc-emerald/40 hover:border-soc-emerald",
           },
           {
             id: "mobile-triage",
-            title: "Mobile Threat Triage Engine",
-            desc: "Portable iOS network triage running inside iSH (Alpine). Parses Proxyman HAR captures for cleartext HTTP, Basic Auth exposure, and suspicious TLD patterns — no jailbreak required.",
-            impactMetric: "Stdlib-only Python HAR parser · UTF-8 Markdown reports · works on iPhone via iSH + Proxyman.",
-            badge: "Mobile IR & Traffic Analysis",
+            title: "Mobile Threat Triage",
+            desc: "Python stdlib parser for Proxyman HAR exports: flags cleartext HTTP, Basic Auth headers, and a short list of high-abuse TLDs; writes a Markdown summary.",
+            impactMetric: "Stdlib-only script · intended for lab/field HAR review with Proxyman + iSH.",
+            badge: "Mobile traffic triage",
             color: "border-soc-cyan/40 hover:border-soc-cyan",
           },
           {
             id: "aws-ir",
             title: "AWS CloudTrail & GuardDuty Incident Lab",
-            desc: "End-to-end cloud IR exercise: GuardDuty UnauthorizedAccess finding correlated against CloudTrail to reconstruct IAM credential abuse, containment, and rotation.",
-            impactMetric: "Formal incident report with executive summary, IOC table, MITRE ATT&CK mapping, and evidence index.",
+            desc: "Lab IR case: GuardDuty IAM finding correlated with CloudTrail, timeline, containment notes, and a written incident report with ATT&CK mapping.",
+            impactMetric: "Documented lab case · IOCs and timeline · not a production incident.",
             badge: "Cloud IR",
             color: "border-soc-cyan/40 hover:border-soc-cyan",
           },
           {
             id: "siem-suite",
             title: "SOC Threat Detection & SIEM Suite",
-            desc: "Blackridge SIEM Lab (live), Splunk SOC shift detections, and Elastic attack correlation — synthetic Windows/Sysmon, Cowrie, and Palo Alto telemetry with MITRE-mapped investigation workflows.",
-            impactMetric: "Live demo · SPL/KQL detections · incident correlation · Word executive reports · AI triage extension.",
+            desc: "Three lab repos: Blackridge (live synthetic SIEM UI), Splunk SOC operations (SPL detections + shift docs), and Elastic multi-stage Windows/Sysmon practice with KQL/EQL notes.",
+            impactMetric: "Live Blackridge demo · lab detections and investigation write-ups · synthetic telemetry only.",
             badge: "SIEM & Detection",
             color: "border-soc-emerald/40 hover:border-soc-emerald",
           },
           {
             id: "apex-intel",
-            title: "ApexIntel CTI Threat Engine",
-            desc: "MVP CTI dashboard (Vite/React) with public-feed style helpers and a small Python path for sample KQL/Sigma compile and passive OSINT classification. Portfolio MVP—not an enterprise TIP.",
-            impactMetric: "Sample compile thresholds (KEV / high EPSS) · offline-safe classification helper.",
+            title: "ApexIntel CTI",
+            desc: "MVP CTI dashboard (Vite/React) plus small Python helpers for sample detection compile and passive OSINT classification. Portfolio MVP—not an enterprise TIP.",
+            impactMetric: "Sample compile helpers · offline-safe classification script.",
             badge: "Threat Intel",
             color: "border-soc-amber/40 hover:border-soc-amber",
           },
           {
             id: "sentinel-grc",
-            title: "SentinelGRC Security Platform",
-            desc: "Portfolio risk-register app: React, Firebase Auth, Firestore rules, Impact × Likelihood scoring, framework tags, and audit writes. Learning MVP—not enterprise GRC SaaS.",
-            impactMetric: "Tenant-oriented rules practice · unit tests · security CI workflow.",
-            badge: "GRC & AppSec",
+            title: "SentinelGRC",
+            desc: "Learning risk-register app: React, Firebase Auth, Firestore rules, Impact × Likelihood scoring, and audit writes. Not enterprise GRC SaaS.",
+            impactMetric: "Auth and rules practice · unit tests · learning MVP.",
+            badge: "GRC practice",
             color: "border-purple-500/40 hover:border-purple-500",
           },
           {
             id: "contact",
             title: "Get in Touch",
-            desc: "Email me directly for roles, collaboration, or questions about the labs—opens your mail app (no web form).",
-            impactMetric: "mailto: bermudd95@icloud.com · LinkedIn profile link on Contact tab.",
+            desc: "Email for roles or questions about the labs.",
+            impactMetric: "bermudd95@icloud.com · LinkedIn on Contact tab.",
             badge: "Contact",
             color: "border-soc-cyan/40 hover:border-soc-cyan",
           },
@@ -395,27 +393,27 @@ function OverviewModule({
           <div
             key={item.id}
             onClick={() => setActiveTab(item.id as ActiveTab)}
-            className={`bg-soc-card p-6 rounded-xl border ${item.color} cursor-pointer transition-all hover:-translate-y-1 shadow-lg group flex flex-col justify-between`}
+            className={`bg-soc-card p-4 sm:p-6 rounded-xl border ${item.color} cursor-pointer transition-all hover:-translate-y-1 shadow-lg group flex flex-col justify-between`}
           >
             <div>
-              <div className="flex justify-between items-start mb-3">
+              <div className="flex justify-between items-start mb-2 sm:mb-3 gap-2">
                 <span className="text-xs font-mono px-2 py-1 bg-soc-bg border border-soc-border rounded text-slate-300">
                   {item.badge}
                 </span>
-                <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-soc-cyan transition-colors" />
+                <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-soc-cyan transition-colors shrink-0" />
               </div>
-              <h3 className="text-lg font-bold text-white mb-2 group-hover:text-soc-cyan transition-colors">
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-soc-cyan transition-colors leading-snug">
                 {item.title}
               </h3>
-              <p className="text-sm text-slate-400 mb-4">{item.desc}</p>
+              <p className="text-sm text-slate-400 mb-3 sm:mb-4 leading-snug">{item.desc}</p>
             </div>
 
-            <div className="bg-soc-bg border-l-2 border-soc-cyan p-2.5 rounded-r-md mt-2">
+            <div className="bg-soc-bg border-l-2 border-soc-cyan p-2.5 rounded-r-md mt-1">
               <div className="flex items-center space-x-1.5 text-[10px] font-mono text-soc-cyan uppercase tracking-wider mb-0.5">
-                <TrendingUp className="w-3 h-3" />
-                <span>Key Operational Impact</span>
+                <TrendingUp className="w-3 h-3 shrink-0" />
+                <span>Notes</span>
               </div>
-              <p className="text-xs font-mono font-medium text-slate-200">{item.impactMetric}</p>
+              <p className="text-xs font-mono font-medium text-slate-200 leading-snug">{item.impactMetric}</p>
             </div>
           </div>
         ))}

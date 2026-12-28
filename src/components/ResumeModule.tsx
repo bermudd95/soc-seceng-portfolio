@@ -100,7 +100,8 @@ export default function ResumeModule() {
               "Nordstrom Asset Protection: high-volume case work with CCTV/POS correlation and evidence packages; Most Apprehensions Award and Team MVP (2022).",
               "Ross Stores: multi-store investigations; proposed a repeat-offender program and worked with LP management and local police on implementation.",
               "Software and appsec exposure: web apps with RBAC/MFA, application security reviews, and secrets remediation in code review.",
-              "Portfolio labs (synthetic data): Blackridge SIEM, CaseFrame multi-source investigations, phishing analytics, AWS GuardDuty/CloudTrail IR write-up.",
+              "Portfolio labs (synthetic data): Blackridge SIEM Lab, CaseFrame multi-source investigations, Phishing Human Risk Analytics, AWS GuardDuty/CloudTrail IR write-up.",
+              "U.S. Navy Sonar Technician — operated and maintained shipboard systems including AN/SQQ-89A(V)15 in a 24/7 environment.",
               "CompTIA Security+ CE · Fortinet NSE Level 3 · ISO/IEC 27001:2022 Information Security Associate.",
             ].map((line) => (
               <li key={line.slice(0, 40)} className="flex items-start gap-2">

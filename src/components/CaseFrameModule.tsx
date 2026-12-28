@@ -38,8 +38,12 @@ export default function CaseFrameModule() {
             <span className="leading-snug break-words">CaseFrame — Converged Investigations</span>
           </h2>
           <p className="text-slate-400 text-sm leading-relaxed break-words">
-            Portfolio app for practicing multi-source case work: intake, timeline, correlation,
-            link view, case outcomes, and export. Synthetic data only—not a production case system.
+            Portfolio app for practicing multi-source case work: intake, timeline, correlation, link view, case
+            outcomes, and export. Synthetic data only—not a production case system.
+          </p>
+          <p className="text-slate-500 text-xs mt-2 leading-relaxed break-words">
+            CaseFrame is the standalone investigator workflow. Blackridge&apos;s LP module applies the same badge /
+            POS / camera idea inside a SIEM-style training UI.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-2 w-full">
@@ -64,7 +68,6 @@ export default function CaseFrameModule() {
         </div>
       </div>
 
-      {/* Workflow: stacked on phone so titles are not squeezed */}
       <div className="bg-soc-card border border-soc-border rounded-xl overflow-hidden">
         <div className="flex flex-col sm:flex-row border-b border-soc-border">
           {STEPS.map((step, idx) => {
@@ -100,16 +103,13 @@ export default function CaseFrameModule() {
       </div>
 
       <div className="bg-soc-card border border-soc-border rounded-xl p-4 sm:p-5">
-        <h3 className="text-xs font-mono font-bold text-white uppercase tracking-wide mb-3">
-          What is in the app
-        </h3>
+        <h3 className="text-xs font-mono font-bold text-white uppercase tracking-wide mb-3">What is in the app</h3>
         <ul className="space-y-2.5 text-sm text-slate-300">
           {FEATURES.map((line) => (
             <li key={line} className="flex items-start gap-2">
               <span className="text-soc-emerald font-mono shrink-0 leading-relaxed" aria-hidden>
                 ·
               </span>
-              {/* Single text node in one span — avoids flex splitting words on mobile */}
               <span className="leading-relaxed break-words min-w-0">{line}</span>
             </li>
           ))}

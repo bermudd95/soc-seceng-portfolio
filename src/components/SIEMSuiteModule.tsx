@@ -13,18 +13,19 @@ import {
 interface LogEntry {
   id: string;
   timestamp: string;
-  eventCode: number;
+  eventField: string;
   source: string;
   ruleName: string;
   mitreTechnique: string;
   severity: "low" | "medium" | "high" | "critical";
+  sampleRule?: string;
 }
 
 const MOCK_LOGS: LogEntry[] = [
   {
     id: "evt-001",
     timestamp: "2026-10-01 01:12:04",
-    eventCode: 0,
+    eventField: "n/a (Cowrie session)",
     source: "Cowrie honeypot",
     ruleName: "SSH password guessing (Night Latch)",
     mitreTechnique: "T1110.001",
@@ -33,16 +34,18 @@ const MOCK_LOGS: LogEntry[] = [
   {
     id: "evt-002",
     timestamp: "2026-10-01 09:14:22",
-    eventCode: 4688,
+    eventField: "Event ID 4688",
     source: "WinEventLog:Security",
     ruleName: "Encoded PowerShell (Ledgerlock)",
     mitreTechnique: "T1059.001",
     severity: "critical",
+    sampleRule:
+      "EventID=4688 CommandLine=\"* -enc *\" OR CommandLine=\"* -EncodedCommand *\"  |  ATT&CK T1059.001",
   },
   {
     id: "evt-003",
     timestamp: "2026-10-01 11:02:19",
-    eventCode: 53,
+    eventField: "DNS / port 53 (traffic log)",
     source: "pan:traffic",
     ruleName: "DNS TXT tunneling volume (Silent Siphon)",
     mitreTechnique: "T1071.004",
@@ -51,9 +54,9 @@ const MOCK_LOGS: LogEntry[] = [
   {
     id: "evt-004",
     timestamp: "2026-10-01 14:22:00",
-    eventCode: 4769,
+    eventField: "Event ID 4769",
     source: "WinEventLog:Security",
-    ruleName: "Kerberoast RC4 TGS (Ticket Forge)",
+    ruleName: "Kerberoasting — RC4 TGS (Ticket Forge)",
     mitreTechnique: "T1558.003",
     severity: "critical",
   },
@@ -63,7 +66,7 @@ const LABS = [
   {
     name: "Blackridge SIEM Lab",
     blurb:
-      "Interactive training UI with synthetic Windows/Sysmon, Cowrie, and Palo Alto-style events. Search, correlation practice, MITRE labels, and reporting flows in a controlled lab app.",
+      "Interactive training UI with synthetic Windows/Sysmon, Cowrie, and Palo Alto-style events. Search, correlation practice, MITRE labels, and reporting flows. LP module applies the same badge/POS/camera idea as CaseFrame to SIEM-style telemetry.",
     stack: "React · Vite · Tailwind",
     live: "https://blackridge-siem-lab.vercel.app",
     github: "https://github.com/bermudd95/blackridge-siem-lab",
@@ -100,8 +103,7 @@ export default function SIEMSuiteModule() {
         (log.mitreTechnique?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
         (log.source?.toLowerCase() || "").includes(searchTerm.toLowerCase());
 
-      const matchesSeverity =
-        selectedSeverity === "all" || log.severity === selectedSeverity;
+      const matchesSeverity = selectedSeverity === "all" || log.severity === selectedSeverity;
 
       return matchesSearch && matchesSeverity;
     });
@@ -116,8 +118,8 @@ export default function SIEMSuiteModule() {
             <span className="leading-snug">SOC / SIEM Lab Collection</span>
           </h2>
           <p className="text-slate-400 text-sm leading-snug">
-            Three separate lab repositories for detection and investigation practice using synthetic
-            telemetry. Not production SOC tooling.
+            Three separate lab repositories for detection and investigation practice using synthetic telemetry. Not
+            production SOC tooling.
           </p>
         </div>
         <a
@@ -170,6 +172,21 @@ export default function SIEMSuiteModule() {
         ))}
       </div>
 
+      <div className="bg-soc-card border border-soc-border rounded-xl p-4 sm:p-5">
+        <h3 className="text-xs font-mono font-bold text-white uppercase tracking-wide mb-2">
+          Sample detection (illustrative SPL)
+        </h3>
+        <p className="text-[11px] text-slate-500 mb-2">
+          Encoded PowerShell · MITRE ATT&amp;CK T1059.001 · synthetic training pattern
+        </p>
+        <pre className="bg-black/80 border border-soc-border rounded-lg p-3 text-[11px] font-mono text-slate-300 overflow-x-auto whitespace-pre-wrap break-words">
+{`index=wineventlog EventCode=4688
+(CommandLine="*-enc*" OR CommandLine="*-EncodedCommand*")
+| stats count by host, User, CommandLine
+| where count > 0`}
+        </pre>
+      </div>
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-black/40 p-3 sm:p-4 border border-soc-border rounded-xl">
         <div className="relative w-full sm:w-72">
           <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-500" />
@@ -202,7 +219,7 @@ export default function SIEMSuiteModule() {
         <div className="px-3 sm:px-4 py-3 border-b border-soc-border flex items-center gap-2">
           <Shield className="w-4 h-4 text-soc-emerald shrink-0" />
           <span className="text-xs font-mono text-slate-400 leading-snug">
-            Sample notables (synthetic training data for the portfolio UI)
+            Sample notables (synthetic training data)
           </span>
         </div>
         {filteredLogs.length === 0 ? (
@@ -227,7 +244,7 @@ export default function SIEMSuiteModule() {
                     </span>
                   </div>
                   <div className="text-xs text-slate-400 font-mono leading-snug break-words">
-                    Source: {log.source} | EventID: {log.eventCode} | Time: {log.timestamp}
+                    Source: {log.source} | {log.eventField} | Time: {log.timestamp}
                   </div>
                 </div>
 

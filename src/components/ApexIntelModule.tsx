@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Activity, ExternalLink, Globe, Search, Cpu } from 'lucide-react';
+import React, { useState } from "react";
+import { Activity, ExternalLink, Globe, Search, Cpu } from "lucide-react";
 
 interface ThreatFeedItem {
   cveId: string;
@@ -18,61 +18,65 @@ interface ThreatFeedItem {
   };
 }
 
+/** Hard-coded sample rows for the learning UI — not live KEV/EPSS feeds. */
 const initialFeeds: ThreatFeedItem[] = [
   {
-    cveId: 'CVE-2024-3400',
-    vendorProject: 'Palo Alto Networks',
-    product: 'PAN-OS',
-    vulnerabilityName: 'Command Injection Vulnerability in GlobalProtect',
-    dateAdded: '2024-04-12',
+    cveId: "CVE-2024-3400",
+    vendorProject: "Palo Alto Networks",
+    product: "PAN-OS",
+    vulnerabilityName: "Command Injection Vulnerability in GlobalProtect",
+    dateAdded: "2024-04-12",
     epssScore: 0.968,
     kevStatus: true,
     cvssV3: 10.0,
-    mitreTactic: 'Initial Access / T1190',
-    description: 'A command injection vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS software enables an unauthenticated attacker to execute arbitrary code with root privileges on the firewall.',
+    mitreTactic: "Initial Access / T1190",
+    description:
+      "A command injection vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS software enables an unauthenticated attacker to execute arbitrary code with root privileges on the firewall.",
     iocs: {
-      ipAddresses: ['198.51.100.12', '203.0.113.99'],
-      fileHashes: ['b3a1f8c2e9d401a87b6e123456789abc', '4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b']
-    }
+      ipAddresses: ["198.51.100.12", "203.0.113.99"],
+      fileHashes: ["b3a1f8c2e9d401a87b6e123456789abc", "4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b"],
+    },
   },
   {
-    cveId: 'CVE-2023-4966',
-    vendorProject: 'Citrix',
-    product: 'NetScaler ADC & NetScaler Gateway',
-    vulnerabilityName: 'Sensitive Information Disclosure (Citrix Bleed)',
-    dateAdded: '2023-10-10',
+    cveId: "CVE-2023-4966",
+    vendorProject: "Citrix",
+    product: "NetScaler ADC & NetScaler Gateway",
+    vulnerabilityName: "Sensitive Information Disclosure (Citrix Bleed)",
+    dateAdded: "2023-10-10",
     epssScore: 0.952,
     kevStatus: true,
     cvssV3: 9.4,
-    mitreTactic: 'Credential Access / T1539',
-    description: 'Unauthenticated buffer over-read allows unauthorized access to sensitive session tokens, enabling session hijacking past MFA enforcement.',
+    mitreTactic: "Credential Access / T1539",
+    description:
+      "Unauthenticated buffer over-read allows unauthorized access to sensitive session tokens, enabling session hijacking past MFA enforcement.",
     iocs: {
-      ipAddresses: ['192.0.2.45', '198.51.100.230'],
-      fileHashes: ['8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d']
-    }
+      ipAddresses: ["192.0.2.45", "198.51.100.230"],
+      fileHashes: ["8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d"],
+    },
   },
   {
-    cveId: 'CVE-2023-34362',
-    vendorProject: 'Progress',
-    product: 'MOVEit Transfer',
-    vulnerabilityName: 'SQL Injection Vulnerability',
-    dateAdded: '2023-06-02',
+    cveId: "CVE-2023-34362",
+    vendorProject: "Progress",
+    product: "MOVEit Transfer",
+    vulnerabilityName: "SQL Injection Vulnerability",
+    dateAdded: "2023-06-02",
     epssScore: 0.974,
     kevStatus: true,
     cvssV3: 9.8,
-    mitreTactic: 'Exploitation for Privilege Escalation / T1068',
-    description: 'SQL injection vulnerability in the MOVEit Transfer web application could allow an unauthenticated attacker to gain access to MOVEit Transfer database.',
+    mitreTactic: "Initial Access / T1190",
+    description:
+      "SQL injection in the MOVEit Transfer web application can allow an unauthenticated attacker to gain access to the MOVEit Transfer database (exploit public-facing application).",
     iocs: {
-      ipAddresses: ['203.0.113.5', '198.51.100.77'],
-      fileHashes: ['1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d']
-    }
-  }
+      ipAddresses: ["203.0.113.5", "198.51.100.77"],
+      fileHashes: ["1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d"],
+    },
+  },
 ];
 
 export default function ApexIntelModule() {
   const [threats] = useState<ThreatFeedItem[]>(initialFeeds);
   const [selectedThreat, setSelectedThreat] = useState<ThreatFeedItem>(initialFeeds[0]);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
 
   const filteredThreats = threats.filter(
     (t) =>
@@ -83,17 +87,17 @@ export default function ApexIntelModule() {
 
   return (
     <div className="space-y-6">
-      {/* Header Banner */}
       <div className="bg-soc-card border border-soc-border p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <div className="flex items-center space-x-2 text-soc-amber font-mono text-xs mb-1">
             <Activity className="w-4 h-4" />
-            <span>CTI_ENGINE / APEX_INTEL_FEED</span>
+            <span>Learning MVP · sample data</span>
           </div>
-          <h2 className="text-xl font-bold text-white">ApexIntel Threat Intelligence Engine</h2>
+          <h2 className="text-xl font-bold text-white">ApexIntel — CTI dashboard (learning MVP)</h2>
           <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-            Vite/React CTI aggregator that unifies CISA KEV and FIRST EPSS signals into actionable
-            objects, with risk-threshold evaluation and detection-rule generation (KQL / Sigma).
+            Vite/React UI that displays <strong className="text-slate-300 font-medium">sample</strong>{" "}
+            CVE rows with illustrative KEV/EPSS-style fields for practice. Does not pull live CISA KEV or FIRST
+            EPSS feeds. A Python rule compiler lives in the repository (not on this page).
           </p>
         </div>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
@@ -118,7 +122,6 @@ export default function ApexIntelModule() {
         </div>
       </div>
 
-      {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-5 space-y-4">
           <div className="relative">
@@ -141,8 +144,8 @@ export default function ApexIntelModule() {
                   onClick={() => setSelectedThreat(threat)}
                   className={`p-4 rounded-xl border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-soc-card border-soc-amber shadow-md shadow-soc-amber/10'
-                      : 'bg-soc-card/60 border-soc-border hover:border-slate-600'
+                      ? "bg-soc-card border-soc-amber shadow-md shadow-soc-amber/10"
+                      : "bg-soc-card/60 border-soc-border hover:border-slate-600"
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs font-mono mb-2">
@@ -151,7 +154,9 @@ export default function ApexIntelModule() {
                       CVSS {threat.cvssV3}
                     </span>
                   </div>
-                  <div className="font-bold text-white text-sm">{threat.vendorProject} - {threat.product}</div>
+                  <div className="font-bold text-white text-sm">
+                    {threat.vendorProject} - {threat.product}
+                  </div>
                   <div className="text-xs text-slate-400 font-mono mt-1 truncate">{threat.vulnerabilityName}</div>
                 </div>
               );
@@ -164,32 +169,42 @@ export default function ApexIntelModule() {
             <div className="border-b border-soc-border pb-4 mb-4">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-xs text-soc-amber font-mono uppercase">{selectedThreat.mitreTactic}</span>
-                <span className="text-xs text-slate-500 font-mono">Added: {selectedThreat.dateAdded}</span>
+                <span className="text-xs text-slate-500 font-mono">Sample date: {selectedThreat.dateAdded}</span>
               </div>
-              <h3 className="text-lg font-bold text-white mb-2">{selectedThreat.cveId}: {selectedThreat.vulnerabilityName}</h3>
+              <h3 className="text-lg font-bold text-white mb-2">
+                {selectedThreat.cveId}: {selectedThreat.vulnerabilityName}
+              </h3>
               <p className="text-xs text-slate-400 leading-relaxed">{selectedThreat.description}</p>
             </div>
 
             <div className="grid grid-cols-3 gap-3 mb-6">
               <div className="bg-soc-bg border border-soc-border p-3 rounded-lg text-center">
-                <div className="text-xs text-slate-500 font-mono">CVSS V3 Score</div>
+                <div className="text-xs text-slate-500 font-mono">CVSS V3 (sample)</div>
                 <div className="text-lg font-bold text-soc-rose font-mono mt-1">{selectedThreat.cvssV3} / 10</div>
               </div>
               <div className="bg-soc-bg border border-soc-border p-3 rounded-lg text-center">
-                <div className="text-xs text-slate-500 font-mono">EPSS Probability</div>
-                <div className="text-lg font-bold text-soc-amber font-mono mt-1">{(selectedThreat.epssScore * 100).toFixed(1)}%</div>
+                <div className="text-xs text-slate-500 font-mono">EPSS (sample)</div>
+                <div className="text-lg font-bold text-soc-amber font-mono mt-1">
+                  {(selectedThreat.epssScore * 100).toFixed(1)}%
+                </div>
               </div>
               <div className="bg-soc-bg border border-soc-border p-3 rounded-lg text-center">
-                <div className="text-xs text-slate-500 font-mono">CISA KEV Status</div>
-                <div className="text-xs font-bold text-soc-emerald font-mono mt-2 uppercase">Confirmed Exploited</div>
+                <div className="text-xs text-slate-500 font-mono">KEV field (sample)</div>
+                <div className="text-xs font-bold text-soc-emerald font-mono mt-2 uppercase">Listed as exploited</div>
               </div>
             </div>
 
             <div>
-              <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Associated Indicators of Compromise (IOCs)</h4>
+              <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">
+                Sample indicators (placeholders)
+              </h4>
+              <p className="text-[11px] text-slate-500 mb-2 leading-relaxed">
+                IPs are RFC 5737 documentation addresses. Hash strings are illustrative placeholders (not real malware
+                hashes).
+              </p>
               <div className="bg-black/80 rounded-lg p-4 font-mono text-xs border border-soc-border space-y-3">
                 <div>
-                  <span className="text-soc-amber block mb-1">Known Malicious IPs:</span>
+                  <span className="text-soc-amber block mb-1">Documentation IPs (RFC 5737):</span>
                   <div className="text-slate-300 space-y-1">
                     {selectedThreat.iocs.ipAddresses.map((ip) => (
                       <div key={ip}>• {ip}</div>
@@ -197,10 +212,12 @@ export default function ApexIntelModule() {
                   </div>
                 </div>
                 <div>
-                  <span className="text-soc-amber block mb-1">File Hashes (SHA-256 / MD5):</span>
+                  <span className="text-soc-amber block mb-1">Illustrative hash placeholders:</span>
                   <div className="text-slate-300 space-y-1">
                     {selectedThreat.iocs.fileHashes.map((hash) => (
-                      <div key={hash} className="truncate">• {hash}</div>
+                      <div key={hash} className="truncate">
+                        • {hash}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -208,10 +225,10 @@ export default function ApexIntelModule() {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-soc-border flex items-center justify-between text-xs font-mono text-slate-400">
+          <div className="mt-6 pt-4 border-t border-soc-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs font-mono text-slate-400">
             <span className="flex items-center space-x-1.5">
-              <Cpu className="w-4 h-4 text-soc-amber" />
-              <span>Detection-as-code ready (KQL / Sigma)</span>
+              <Cpu className="w-4 h-4 text-soc-amber shrink-0" />
+              <span>Rule compiler in repo (Python) — not generated on this page</span>
             </span>
             <a
               href={`https://nvd.nist.gov/vuln/detail/${selectedThreat.cveId}`}

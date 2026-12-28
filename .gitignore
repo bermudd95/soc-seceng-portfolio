@@ -17,6 +17,10 @@ dist-ssr
 .env.local
 .env.*.local
 
+# Agent / IDE skill dumps (do not commit)
+.agents/
+skills-lock.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

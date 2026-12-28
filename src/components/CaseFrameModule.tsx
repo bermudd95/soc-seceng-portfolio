@@ -6,42 +6,41 @@ export default function CaseFrameModule() {
 
   const STEPS = [
     {
-      title: "1. Multi-source intake",
+      title: "Multi-source intake",
       detail:
-        "Record badge access, POS/transaction, camera flags, and investigator notes against a case. Demo data is synthetic; fields mirror real investigation source types.",
+        "Forms for badge access, POS/transaction, camera flags, and investigator notes. Events attach to the active case. Demo content is synthetic.",
     },
     {
-      title: "2. Timeline & correlation",
+      title: "Timeline & correlation",
       detail:
-        "Build a chronological narrative with inter-event gaps. Correlation surfaces time proximity, shared identifiers, and location/zone overlap as candidate leads—not confirmed causation.",
+        "Chronological event list with time gaps between events. Correlation lists candidate links from time proximity, shared IDs, and location/zone overlap—not confirmed causation.",
     },
     {
-      title: "3. Link analysis, disposition & export",
+      title: "Links, disposition & export",
       detail:
-        "Entity graph from badge, associate, terminal, camera, and place co-occurrence. Clear cases with outcome and result notes. Export JSON or Markdown evidence packages for the next reader.",
+        "Simple entity list and co-occurrence links (badge, associate, terminal, camera, place). Clear a case with an outcome and notes. Export the active case as JSON or Markdown.",
     },
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="bg-soc-card border border-soc-border p-4 sm:p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="bg-soc-card border border-soc-border p-4 sm:p-6 rounded-xl flex flex-col gap-4">
         <div className="min-w-0">
-          <h2 className="text-lg sm:text-xl font-bold text-white flex items-start sm:items-center gap-2 mb-2 font-mono">
-            <Network className="w-5 h-5 text-soc-emerald shrink-0 mt-0.5 sm:mt-0" />
-            <span className="break-words">CaseFrame — Converged Investigations</span>
+          <h2 className="text-base sm:text-xl font-bold text-white flex items-center gap-2 mb-2 font-mono">
+            <Network className="w-5 h-5 text-soc-emerald shrink-0" />
+            <span className="leading-snug">CaseFrame — Converged Investigations</span>
           </h2>
-          <p className="text-slate-400 text-sm max-w-2xl">
-            Portfolio workbench for multi-source investigations: intake, timeline, correlation, link
-            analysis, case disposition, and evidence export. Synthetic demo data only—not for
-            production evidentiary use.
+          <p className="text-slate-400 text-sm leading-snug">
+            Portfolio app for practicing multi-source case work: intake, timeline, correlation,
+            link view, case outcomes, and export. Synthetic data only—not a production case system.
           </p>
         </div>
-        <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto shrink-0">
+        <div className="flex flex-col xs:flex-row sm:flex-row gap-2 w-full">
           <a
             href="https://converged-case-manager.vercel.app"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center space-x-2 bg-soc-emerald/15 border border-soc-emerald/40 hover:border-soc-emerald px-3 py-2 rounded-lg font-mono text-xs text-soc-emerald hover:text-white transition-colors"
+            className="flex items-center justify-center gap-2 bg-soc-emerald/15 border border-soc-emerald/40 hover:border-soc-emerald px-3 py-2.5 rounded-lg font-mono text-xs text-soc-emerald hover:text-white transition-colors w-full sm:w-auto"
           >
             <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             <span>Live demo</span>
@@ -50,60 +49,69 @@ export default function CaseFrameModule() {
             href="https://github.com/bermudd95/converged-case-manager"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center space-x-2 bg-soc-bg border border-soc-border hover:border-soc-cyan px-3 py-2 rounded-lg font-mono text-xs text-slate-300 hover:text-white transition-colors"
+            className="flex items-center justify-center gap-2 bg-soc-bg border border-soc-border hover:border-soc-cyan px-3 py-2.5 rounded-lg font-mono text-xs text-slate-300 hover:text-white transition-colors w-full sm:w-auto"
           >
             <ExternalLink className="w-3.5 h-3.5 text-soc-cyan shrink-0" />
-            <span>GitHub Repository</span>
+            <span>GitHub</span>
           </a>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {STEPS.map((step, idx) => (
-          <button
-            key={step.title}
-            type="button"
-            onClick={() => setActiveStep(idx)}
-            className={`text-left p-4 rounded-xl border transition ${
-              activeStep === idx
-                ? "bg-soc-bg border-soc-emerald/50 shadow-md"
-                : "bg-soc-card border-soc-border hover:border-soc-border/80"
-            }`}
-          >
-            <div className="flex items-center gap-2 mb-2">
-              {activeStep === idx ? (
-                <CheckCircle2 className="w-4 h-4 text-soc-emerald shrink-0" />
-              ) : (
-                <span className="w-4 h-4 rounded-full border border-slate-600 shrink-0" />
-              )}
-              <span className="text-xs font-mono text-slate-400">Workflow</span>
-            </div>
-            <h3 className="text-sm font-semibold text-white mb-2">{step.title}</h3>
-            <p className="text-xs text-slate-400 leading-relaxed">{step.detail}</p>
-          </button>
-        ))}
+      {/* Step tabs — compact on mobile; one detail panel */}
+      <div className="bg-soc-card border border-soc-border rounded-xl overflow-hidden">
+        <div className="flex flex-col sm:flex-row border-b border-soc-border">
+          {STEPS.map((step, idx) => {
+            const on = activeStep === idx;
+            return (
+              <button
+                key={step.title}
+                type="button"
+                onClick={() => setActiveStep(idx)}
+                className={`flex-1 text-left px-3 py-3 text-xs sm:text-sm font-mono border-b sm:border-b-0 sm:border-r border-soc-border last:border-0 transition ${
+                  on
+                    ? "bg-soc-bg text-soc-emerald"
+                    : "text-slate-400 hover:text-white hover:bg-soc-bg/50"
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  {on ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  ) : (
+                    <span className="w-3.5 h-3.5 rounded-full border border-slate-600 shrink-0" />
+                  )}
+                  <span className="leading-snug">
+                    <span className="text-slate-500">{idx + 1}.</span> {step.title}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="p-4 sm:p-5">
+          <p className="text-sm text-slate-300 leading-snug">{STEPS[activeStep].detail}</p>
+        </div>
       </div>
 
-      <div className="bg-soc-card border border-soc-border rounded-xl p-4 sm:p-6">
-        <h3 className="text-sm font-mono font-bold text-white uppercase tracking-wide mb-3">
-          What this demonstrates
+      <div className="bg-soc-card border border-soc-border rounded-xl p-4 sm:p-5">
+        <h3 className="text-xs font-mono font-bold text-white uppercase tracking-wide mb-3">
+          What is in the app
         </h3>
-        <ul className="space-y-2 text-sm text-slate-300">
+        <ul className="space-y-2 text-sm text-slate-300 leading-snug">
           <li className="flex gap-2">
-            <span className="text-soc-emerald font-mono">·</span>
-            Multi-source case building (badge, POS, camera, notes) with localStorage persistence
+            <span className="text-soc-emerald font-mono shrink-0">·</span>
+            <span>Cases with search/filter, clear with outcome notes, reopen, and localStorage persistence</span>
           </li>
           <li className="flex gap-2">
-            <span className="text-soc-emerald font-mono">·</span>
-            Separating correlation <em>leads</em> from verified findings in the UI language
+            <span className="text-soc-emerald font-mono shrink-0">·</span>
+            <span>Correlation and link views labeled as candidate leads, not confirmed findings</span>
           </li>
           <li className="flex gap-2">
-            <span className="text-soc-emerald font-mono">·</span>
-            Disposition outcomes (substantiated, unfounded, inconclusive, referred) and export packages
+            <span className="text-soc-emerald font-mono shrink-0">·</span>
+            <span>JSON and Markdown export for the active case</span>
           </li>
           <li className="flex gap-2">
-            <span className="text-soc-emerald font-mono">·</span>
-            Stack: Vite, vanilla JavaScript, Tailwind CSS — same design tokens as the lab aesthetic
+            <span className="text-soc-emerald font-mono shrink-0">·</span>
+            <span>Built with Vite, vanilla JavaScript, and Tailwind CSS</span>
           </li>
         </ul>
       </div>

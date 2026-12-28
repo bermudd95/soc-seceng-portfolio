@@ -279,7 +279,7 @@ function OverviewModule({ setActiveTab }: { setActiveTab: (t: ActiveTab) => void
       id: "sentinel-grc" as ActiveTab,
       title: "SentinelGRC — Risk Register",
       desc: "Interactive Impact × Likelihood register, severity filters, 5×5 matrix, and example rule snippets (synthetic data).",
-      impactMetric: "Local demo · sentinel-grc repo.",
+      impactMetric: "Live demo · sentinel-grc-roan.vercel.app",
       badge: "GRC practice",
       color: "border-purple-500/40 hover:border-purple-500",
     },

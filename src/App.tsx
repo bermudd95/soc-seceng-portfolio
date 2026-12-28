@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Shield,
   Terminal,
@@ -42,13 +42,44 @@ type ActiveTab =
   | "resume"
   | "contact";
 
+const TAB_IDS: ActiveTab[] = [
+  "overview",
+  "about",
+  "caseframe",
+  "mobile-triage",
+  "aws-ir",
+  "siem-suite",
+  "apex-intel",
+  "sentinel-grc",
+  "resume",
+  "contact",
+];
+
+function tabFromHash(): ActiveTab {
+  const raw = window.location.hash.replace(/^#\/?/, "").trim();
+  if (TAB_IDS.includes(raw as ActiveTab)) return raw as ActiveTab;
+  return "overview";
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>("overview");
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() =>
+    typeof window !== "undefined" ? tabFromHash() : "overview"
+  );
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onHash = () => setActiveTab(tabFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   const handleTabChange = (tabId: ActiveTab) => {
     setActiveTab(tabId);
     setIsMobileMenuOpen(false);
+    const next = tabId === "overview" ? "#" : `#/${tabId}`;
+    if (window.location.hash !== next && !(tabId === "overview" && !window.location.hash)) {
+      window.location.hash = tabId === "overview" ? "" : `/${tabId}`;
+    }
   };
 
   const renderActiveModule = () => {
@@ -79,16 +110,16 @@ export default function App() {
   };
 
   const navItems = [
-    { id: "overview", label: "Overview", icon: Terminal },
-    { id: "about", label: "About", icon: User },
-    { id: "caseframe", label: "CaseFrame", icon: Network },
-    { id: "mobile-triage", label: "Mobile Triage", icon: Smartphone },
-    { id: "aws-ir", label: "AWS IR Lab", icon: Cloud },
-    { id: "siem-suite", label: "SIEM Suite", icon: Cpu },
-    { id: "apex-intel", label: "ApexIntel CTI", icon: Activity },
-    { id: "sentinel-grc", label: "SentinelGRC", icon: FileCheck },
-    { id: "resume", label: "Resume", icon: FileText },
-    { id: "contact", label: "Contact", icon: Mail },
+    { id: "overview" as ActiveTab, label: "Overview", icon: Terminal },
+    { id: "about" as ActiveTab, label: "About", icon: User },
+    { id: "caseframe" as ActiveTab, label: "CaseFrame", icon: Network },
+    { id: "mobile-triage" as ActiveTab, label: "Mobile Triage", icon: Smartphone },
+    { id: "aws-ir" as ActiveTab, label: "AWS IR Lab", icon: Cloud },
+    { id: "siem-suite" as ActiveTab, label: "SIEM Suite", icon: Cpu },
+    { id: "apex-intel" as ActiveTab, label: "ApexIntel CTI", icon: Activity },
+    { id: "sentinel-grc" as ActiveTab, label: "SentinelGRC", icon: FileCheck },
+    { id: "resume" as ActiveTab, label: "Resume", icon: FileText },
+    { id: "contact" as ActiveTab, label: "Contact", icon: Mail },
   ];
 
   return (
@@ -121,7 +152,7 @@ export default function App() {
                 <button
                   type="button"
                   key={item.id}
-                  onClick={() => handleTabChange(item.id as ActiveTab)}
+                  onClick={() => handleTabChange(item.id)}
                   className={`flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-mono transition ${
                     isActive
                       ? "bg-soc-card text-soc-cyan border border-soc-border shadow-sm"
@@ -155,7 +186,7 @@ export default function App() {
                   <button
                     type="button"
                     key={item.id}
-                    onClick={() => handleTabChange(item.id as ActiveTab)}
+                    onClick={() => handleTabChange(item.id)}
                     className={`w-full flex items-center space-x-2 px-3 py-2.5 rounded-lg text-sm font-mono transition ${
                       isActive
                         ? "bg-soc-card text-soc-cyan border border-soc-border"
@@ -255,9 +286,9 @@ function OverviewModule({
         </div>
 
         <p className="text-slate-300 leading-relaxed text-sm sm:text-base max-w-4xl">
-          Loss-prevention investigator and security operations professional. Portfolio labs practice
-          multi-source case work, SIEM-style investigation, and cloud IR documentation—with synthetic
-          data and clear limits. Featured work: SIEM labs, AWS IR lab, CaseFrame, and mobile triage.
+          Loss-prevention investigator and security operations professional at Amazon (via SIS). Portfolio
+          labs practice multi-source case work, SIEM investigation, and cloud IR documentation with synthetic
+          data. Featured work: SIEM labs, AWS IR lab, CaseFrame, and mobile triage.
         </p>
       </div>
 
@@ -271,15 +302,15 @@ function OverviewModule({
               id: "siem-suite" as ActiveTab,
               title: "SOC / SIEM Lab Collection",
               desc: "Blackridge live training UI plus Splunk and Elastic lab repositories—synthetic telemetry, detection practice, and investigation write-ups.",
-              impactMetric: "Live Blackridge demo · lab detections · synthetic telemetry only.",
+              impactMetric: "Live Blackridge demo · lab detections · synthetic telemetry.",
               badge: "Start here",
               color: "border-soc-emerald/40 hover:border-soc-emerald",
             },
             {
               id: "aws-ir" as ActiveTab,
               title: "AWS GuardDuty & CloudTrail IR Lab",
-              desc: "Lab write-up: IAM-oriented finding narrative, CloudTrail-style timeline, documented containment options, ATT&CK mapping. Not a production incident claim.",
-              impactMetric: "Documented lab case · report in GitHub · portfolio exercise.",
+              desc: "Synthetic GuardDuty finding + sample CloudTrail history in-repo; timeline, containment documentation, ATT&CK mapping, formal report.",
+              impactMetric: "Lab write-up in GitHub · educational exercise.",
               badge: "Start here",
               color: "border-soc-cyan/40 hover:border-soc-cyan",
             },
@@ -318,48 +349,48 @@ function OverviewModule({
           {
             id: "caseframe" as ActiveTab,
             title: "CaseFrame — Converged Investigations",
-            desc: "Portfolio case app: badge, POS, camera, and note intake; timeline; correlation and link views as candidate leads; case outcomes; JSON/Markdown export. Synthetic demo data.",
-            impactMetric: "Live demo · localStorage · Vite + Tailwind · not a production case system.",
+            desc: "Multi-source case app: badge, POS, camera, notes; timeline; correlation and link views; disposition; JSON/Markdown export. Synthetic demo data.",
+            impactMetric: "Live demo · Vite + Tailwind.",
             badge: "Investigations",
             color: "border-soc-emerald/40 hover:border-soc-emerald",
           },
           {
             id: "about" as ActiveTab,
             title: "Operator Profile & Background",
-            desc: "Navy systems maintenance, loss-prevention investigations, and 24×7 emergency response—plus labs that practice digital correlation and separating leads from findings.",
-            impactMetric: "LP casework · evidence packages · shift operations · lab projects on GitHub.",
+            desc: "Navy sonar technician, loss-prevention investigations, and 24×7 Amazon (via SIS) emergency response—plus digital correlation labs.",
+            impactMetric: "LP casework · 2,000+ incidents/year · lab projects.",
             badge: "About",
             color: "border-soc-cyan/40 hover:border-soc-cyan",
           },
           {
             id: "resume" as ActiveTab,
             title: "Curriculum Vitae",
-            desc: "Portfolio-safe resume text on this site (email / LinkedIn / GitHub only). Application copies may differ.",
-            impactMetric: "Corrected claims · no phone on this public page.",
+            desc: "Public resume on this site (email / LinkedIn / GitHub only). Application packets may include more detail.",
+            impactMetric: "No phone on this public page.",
             badge: "Resume",
             color: "border-soc-emerald/40 hover:border-soc-emerald",
           },
           {
             id: "mobile-triage" as ActiveTab,
             title: "Mobile Threat Triage",
-            desc: "Stdlib Python HAR parser for cleartext HTTP, Basic Auth headers, and high-abuse TLD notes. Intended for lab or authorized field review with Proxyman + iSH.",
-            impactMetric: "Stdlib-only script · Markdown summary output.",
+            desc: "Stdlib Python HAR parser for cleartext HTTP, Basic Auth headers, and high-abuse TLD notes (Proxyman + iSH).",
+            impactMetric: "Markdown summary output.",
             badge: "Mobile IR",
             color: "border-soc-cyan/40 hover:border-soc-cyan",
           },
           {
             id: "apex-intel" as ActiveTab,
             title: "ApexIntel CTI (MVP)",
-            desc: "Learning CTI dashboard helpers and sample detection compile scripts. Portfolio MVP—not an enterprise TIP.",
-            impactMetric: "Sample compile helpers · offline-safe classification script.",
+            desc: "Learning CTI dashboard helpers and sample detection compile scripts.",
+            impactMetric: "Portfolio MVP.",
             badge: "Threat Intel",
             color: "border-soc-amber/40 hover:border-soc-amber",
           },
           {
             id: "sentinel-grc" as ActiveTab,
             title: "SentinelGRC — Risk Register Learning App",
-            desc: "Learning risk-register UI and example rule snippets. Not an automated compliance engine or enterprise GRC SaaS.",
-            impactMetric: "Learning MVP · see sentinel-grc repo.",
+            desc: "Learning risk-register UI and example rule snippets.",
+            impactMetric: "Learning MVP · sentinel-grc repo.",
             badge: "GRC practice",
             color: "border-purple-500/40 hover:border-purple-500",
           },
@@ -367,7 +398,7 @@ function OverviewModule({
             id: "contact" as ActiveTab,
             title: "Get in Touch",
             desc: "Email for roles or questions about the labs.",
-            impactMetric: "bermudd95@icloud.com · LinkedIn on Contact tab.",
+            impactMetric: "bermudd95@icloud.com",
             badge: "Contact",
             color: "border-soc-cyan/40 hover:border-soc-cyan",
           },

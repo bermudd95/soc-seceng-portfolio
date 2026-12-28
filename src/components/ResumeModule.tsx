@@ -1,7 +1,11 @@
 import React from "react";
-import { FileText, ExternalLink } from "lucide-react";
+import { FileText, ExternalLink, Download } from "lucide-react";
 
-/** Portfolio resume view — email / LinkedIn / GitHub only (no phone). */
+/**
+ * Universal public resume — Security Operations & Investigations.
+ * Contact: email / LinkedIn / GitHub only (no phone).
+ * Claims limited to work actually performed; labs labeled as synthetic where applicable.
+ */
 export default function ResumeModule() {
   return (
     <div className="space-y-6 text-slate-200 max-w-full overflow-x-hidden">
@@ -9,26 +13,37 @@ export default function ResumeModule() {
         <div className="min-w-0">
           <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
             <FileText className="w-6 h-6 text-soc-cyan shrink-0" />
-            <span>Curriculum Vitae</span>
+            <span>Universal Resume</span>
           </h1>
           <p className="text-slate-400 text-sm mt-1">
-            Security operations &amp; investigations — public version (email / LinkedIn / GitHub)
+            Security operations &amp; investigations — public version (no phone number)
           </p>
         </div>
-        <a
-          href="https://github.com/bermudd95"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-2.5 bg-black/50 hover:bg-slate-800 border border-soc-border text-slate-200 font-bold rounded-lg transition font-mono text-xs"
-        >
-          <ExternalLink className="w-4 h-4" />
-          <span>GitHub profile</span>
-        </a>
+        <div className="flex flex-wrap gap-2">
+          <a
+            href="/Danny_Bermudez_Universal_Resume.md"
+            download
+            className="flex items-center gap-2 px-4 py-2.5 bg-soc-emerald/15 hover:bg-soc-emerald/25 border border-soc-emerald/40 text-soc-emerald font-bold rounded-lg transition font-mono text-xs"
+          >
+            <Download className="w-4 h-4" />
+            <span>Download Markdown</span>
+          </a>
+          <a
+            href="https://github.com/bermudd95"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2.5 bg-black/50 hover:bg-slate-800 border border-soc-border text-slate-200 font-bold rounded-lg transition font-mono text-xs"
+          >
+            <ExternalLink className="w-4 h-4" />
+            <span>GitHub</span>
+          </a>
+        </div>
       </div>
 
       <article className="bg-soc-card border border-soc-border p-4 sm:p-10 rounded-xl space-y-8 shadow-2xl">
         <header className="border-b border-soc-border/60 pb-6 space-y-2">
           <h2 className="text-xl font-bold text-white tracking-tight">DANNY BERMUDEZ</h2>
+          <p className="text-slate-400 text-xs">Security Operations &amp; Investigations · Seattle area</p>
           <p className="text-soc-cyan font-mono text-xs break-all">bermudd95@icloud.com</p>
           <p className="text-slate-400 text-xs font-mono flex flex-wrap gap-x-3 gap-y-1">
             <a className="hover:text-soc-cyan" href="https://linkedin.com/in/danny-bermudez-81b704190" target="_blank" rel="noopener noreferrer">
@@ -46,16 +61,18 @@ export default function ResumeModule() {
         <section className="space-y-2">
           <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">Summary</h3>
           <p className="text-sm text-slate-300 leading-relaxed">
-            Incident response and investigations professional with 3+ years coordinating 24×7 emergency
-            and security incident response at Amazon (via SIS)—2,000+ incidents annually—and 7 years of
-            loss-prevention investigations (evidence packages for legal, HR, and law enforcement). B.S.
-            Cybersecurity expected January 2027. Portfolio labs cover SIEM investigation, cloud identity
-            IR, and multi-source case workflows.
+            Security operations and investigations professional. Coordinates 24×7 emergency and security
+            incident response at Amazon (via SIS), handling 2,000+ incidents annually with escalation,
+            documentation, and procedure support. Seven years of retail loss-prevention investigations
+            (CCTV/POS correlation, evidence packages for legal, HR, and law enforcement). Software background
+            with authentication controls and application security review. B.S. Cybersecurity expected January
+            2027. Portfolio labs practice SIEM investigation, multi-source case workflows, and cloud identity IR
+            using synthetic data.
           </p>
         </section>
 
         <section className="space-y-3">
-          <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">Skills</h3>
+          <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">Core competencies</h3>
           <div className="grid grid-cols-1 gap-2 text-xs font-mono">
             <SkillRow
               label="Incident coordination"
@@ -63,18 +80,18 @@ export default function ResumeModule() {
             />
             <SkillRow
               label="Investigations"
-              value="CCTV and POS correlation, evidence packages, case documentation, theft and fraud pattern analysis, report writing"
+              value="CCTV and POS/transaction correlation, evidence packages, theft and fraud pattern analysis, report writing, subject and repeat-offender profiling (retail)"
             />
             <SkillRow
               label="Detection & analysis (labs)"
-              value="Log correlation, alert triage, timelines, MITRE ATT&CK; Elastic, Splunk, KQL, EQL, SPL; AWS CloudTrail, GuardDuty"
+              value="Log correlation, alert triage notes, timelines, MITRE ATT&CK mapping; Elastic, Splunk lab work; KQL, EQL, SPL practice; synthetic AWS CloudTrail and GuardDuty lab write-ups"
             />
             <SkillRow
               label="Data & scripting"
               value="SQL (SQLite), Python, Excel, TypeScript/JavaScript, PowerShell, Bash, Git, GitHub Actions"
             />
             <SkillRow
-              label="AppSec"
+              label="Application security"
               value="RBAC, MFA, auth flows, OWASP-oriented review, secrets handling"
             />
           </div>
@@ -159,25 +176,10 @@ export default function ResumeModule() {
           <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">Selected projects</h3>
           <Project
             name="Blackridge SIEM Lab"
-            stack="React, Vite, synthetic telemetry"
+            stack="React, Vite, Tailwind · synthetic telemetry"
             bullets={[
               "Live browser SIEM simulation with synthetic Windows/Sysmon, Cowrie, and Palo Alto-style events; search, correlation, MITRE mapping, and executive-style reports.",
-              "Converged loss-prevention module correlating synthetic badge, camera, POS, and login telemetry as investigator leads vs verified findings.",
-              "Read-only AI triage path with human approval before any action.",
-            ]}
-          />
-          <Project
-            name="Phishing Human Risk Analytics"
-            stack="SQLite, Python, unittest, GitHub Actions"
-            bullets={[
-              "SQLite workflow with a Python loader (joins, aggregation, ranked CTE) on a synthetic phishing sample: funnel rates, department failure rates, pretext susceptibility, repeat submitters; unit-tested with CI.",
-            ]}
-          />
-          <Project
-            name="AWS CloudTrail & GuardDuty IR Lab"
-            stack="Synthetic GuardDuty + CloudTrail samples"
-            bullets={[
-              "Investigated a synthetic GuardDuty IAM finding against sample CloudTrail event history; documented timeline, containment options, IOCs, and MITRE ATT&CK mapping in a formal incident report.",
+              "Converged loss-prevention module correlating synthetic badge, camera, POS, and login telemetry as investigator leads vs verified findings; read-only AI triage with human approval before any action.",
             ]}
           />
           <Project
@@ -185,6 +187,20 @@ export default function ResumeModule() {
             stack="Vite, JavaScript, Tailwind"
             bullets={[
               "Multi-source investigation workbench: intake, timeline, correlation, link view, disposition, and JSON/Markdown export (synthetic demo data).",
+            ]}
+          />
+          <Project
+            name="Phishing Human Risk Analytics"
+            stack="SQLite, Python, unittest, GitHub Actions"
+            bullets={[
+              "SQLite workflow with a Python loader on a synthetic phishing sample: funnel rates, department failure rates, pretext susceptibility, repeat submitters; unit-tested with CI.",
+            ]}
+          />
+          <Project
+            name="AWS CloudTrail & GuardDuty IR Lab"
+            stack="Synthetic GuardDuty + CloudTrail samples"
+            bullets={[
+              "Investigated a synthetic GuardDuty IAM finding against sample CloudTrail event history; documented timeline, containment options, IOCs, and MITRE ATT&CK mapping in a formal incident report. Educational lab only.",
             ]}
           />
         </section>

@@ -39,7 +39,7 @@ export default function AboutModule() {
               CompTIA Security+ CE
             </span>
             <span className="px-3 py-1.5 bg-black/50 border border-soc-border rounded-lg text-slate-300">
-              Fortinet NSE 3 (confirm status)
+              Fortinet NSE 3
             </span>
             <span className="px-3 py-1.5 bg-black/50 border border-soc-border rounded-lg text-slate-300">
               B.S. Cybersecurity (3.98 GPA)
@@ -49,9 +49,9 @@ export default function AboutModule() {
 
         <p className="text-slate-300 leading-relaxed text-sm sm:text-base max-w-4xl">
           Loss-prevention investigator and security operations professional. Multi-year experience correlating
-          CCTV, POS, and behavioral evidence into case files; multi-year experience coordinating 24×7 emergency
-          and security incidents. Portfolio labs practice multi-source digital correlation, leads vs verified
-          findings, timelines, and formal reports—supporting security operations and investigations roles.
+          CCTV, POS, and behavioral evidence into case files; 3+ years coordinating 24×7 emergency and security
+          incidents at Amazon (via SIS). Portfolio labs practice multi-source digital correlation, leads vs verified
+          findings, timelines, and formal reports.
         </p>
       </div>
 
@@ -65,14 +65,13 @@ export default function AboutModule() {
             Nordstrom Asset Protection Agent and Ross Stores Senior Loss Prevention Agent. Investigated incidents by
             correlating CCTV, POS logs, and behavioral indicators; prepared evidence packages for HR, legal, and law
             enforcement. At Ross, proposed a repeat-offender program and worked with the LP manager and local police
-            on implementation details.
+            on implementation.
           </p>
           <ul className="space-y-2 text-xs text-slate-400 font-mono pt-2">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-soc-emerald shrink-0 mt-0.5" />
               <span className="min-w-0 leading-relaxed">
-                Nordstrom: 150+ investigations in 2022; Most Apprehensions Award and Team MVP (apprehension work at
-                Nordstrom—not Ross)
+                Nordstrom: 150+ investigations in 2022; Most Apprehensions Award and Team MVP
               </span>
             </li>
             <li className="flex items-start gap-2">
@@ -90,14 +89,14 @@ export default function AboutModule() {
             <span>02 // SECURITY OPERATIONS</span>
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">
-            Emergency Response Operator supporting corporate security operations (via SIS): coordinate response to
-            emergency and security incidents in a 24×7 environment, escalate high-severity events per procedure,
-            document actions with timestamps, and support access-control review and camera monitoring on shift.
+            Emergency Response Operator at Amazon (via SIS): coordinate response to emergency and security incidents
+            in a 24×7 environment (2,000+ incidents annually), escalate high-severity events per procedure, document
+            actions with timestamps, and support access-control review and camera monitoring on shift.
           </p>
           <ul className="space-y-2 text-xs text-slate-400 font-mono pt-2">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-soc-emerald shrink-0 mt-0.5" />
-              <span className="min-w-0 leading-relaxed">High-volume 24×7 incident coordination against response-time targets</span>
+              <span className="min-w-0 leading-relaxed">2,000+ incidents annually in 24×7 operations</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-soc-emerald shrink-0 mt-0.5" />
@@ -112,25 +111,24 @@ export default function AboutModule() {
             <span>03 // LABS &amp; DETECTION PRACTICE</span>
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">
-            Academic work-study and portfolio labs: KQL/EQL practice mapped to MITRE ATT&CK in lab environments;
-            SIEM labs (Blackridge, Splunk materials, Elastic); support for CTF-style challenges and tabletops.
-            Software background with RBAC, MFA, and OWASP-oriented controls. Labs support investigation skill
-            practice—not production detection-engineering tenure.
+            Academic work-study and portfolio labs: KQL/EQL practice mapped to MITRE ATT&CK; SIEM labs (Blackridge,
+            Splunk materials, Elastic); CTF-style challenges and tabletops. Software background with RBAC, MFA, and
+            OWASP-oriented controls.
           </p>
           <ul className="space-y-2 text-xs text-slate-400 font-mono pt-2">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-soc-emerald shrink-0 mt-0.5" />
               <span className="min-w-0 leading-relaxed">
-                Approximately 20+ CTF-style challenges and ~10 tabletops supporting 400+ student seats (estimates)
+                ~20+ CTF-style challenges and ~10 tabletops supporting ~400+ student seats
               </span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-soc-emerald shrink-0 mt-0.5" />
-              <span className="min-w-0 leading-relaxed">KQL/EQL detection practice in labs, mapped to MITRE ATT&CK</span>
+              <span className="min-w-0 leading-relaxed">KQL/EQL detection practice mapped to MITRE ATT&CK</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-soc-emerald shrink-0 mt-0.5" />
-              <span className="min-w-0 leading-relaxed">CaseFrame, Blackridge, Splunk, Elastic, AWS IR portfolio projects</span>
+              <span className="min-w-0 leading-relaxed">Blackridge, CaseFrame, Elastic, AWS IR portfolio projects</span>
             </li>
           </ul>
         </div>
@@ -141,8 +139,8 @@ export default function AboutModule() {
             <span>04 // U.S. NAVY FOUNDATION</span>
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">
-            Sonar Technician, U.S. Navy. Operated and maintained shipboard sonar equipment in a 24/7 operational
-            environment.
+            Sonar Technician, U.S. Navy. Operated and maintained shipboard sonar systems including AN/SQQ-89A(V)15 in a
+            24/7 operational environment.
           </p>
           <ul className="space-y-2 text-xs text-slate-400 font-mono pt-2">
             <li className="flex items-start gap-2">
@@ -175,7 +173,7 @@ export default function AboutModule() {
           <div className="bg-black/40 border border-soc-border/60 p-4 rounded-lg space-y-2">
             <h3 className="text-sm font-bold text-soc-emerald font-mono">Cloud &amp; IR (labs)</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              AWS CloudTrail, GuardDuty, IAM concepts; lab incident documentation.
+              AWS CloudTrail, GuardDuty, IAM; synthetic lab incident documentation.
             </p>
           </div>
           <div className="bg-black/40 border border-soc-border/60 p-4 rounded-lg space-y-2">
@@ -185,7 +183,7 @@ export default function AboutModule() {
           <div className="bg-black/40 border border-soc-border/60 p-4 rounded-lg space-y-2 sm:col-span-2">
             <h3 className="text-sm font-bold text-sky-400 font-mono">Development</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              React, Node.js, Vite, Git · frameworks referenced in labs (ATT&CK, NIST materials, OWASP Top 10).
+              React, Node.js, Vite, Git · ATT&CK, NIST materials, OWASP Top 10.
             </p>
           </div>
         </div>

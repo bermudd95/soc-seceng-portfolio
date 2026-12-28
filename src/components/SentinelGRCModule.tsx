@@ -100,7 +100,7 @@ const INITIAL_RISKS: RiskItem[] = [
     likelihood: 3,
     score: 12,
     category: "Identity & Access",
-    framework: "ISO/IEC 27001 · A.5.15 (reference)",
+    framework: "ISO/IEC 27001 · A.8.5 (reference)",
     description:
       "Synthetic finding: contractor remote path allows password-only auth in the example environment.",
     remediation: "Require MFA via the identity provider; retire password-only VPN profiles.",
@@ -115,7 +115,7 @@ const INITIAL_RISKS: RiskItem[] = [
     likelihood: 2,
     score: 6,
     category: "Application Security",
-    framework: "SOC 2 · CC7.2 (reference)",
+    framework: "SOC 2 · CC7.1 (reference)",
     description:
       "Synthetic finding: dependency scan reports a medium issue in a parsing library used by a sample service.",
     remediation: "Upgrade dependency; re-run CI security workflow and confirm clean build.",
@@ -130,7 +130,7 @@ const INITIAL_RISKS: RiskItem[] = [
     likelihood: 1,
     score: 2,
     category: "Identity & Access",
-    framework: "NIST CSF 2.0 · PR.AA-03",
+    framework: "NIST CSF 2.0 · PR.AA-01",
     description:
       "Synthetic finding: lab service keys exceed the documented rotation interval for the demo policy.",
     remediation: "Rotate keys; move secrets to a managed store; set calendar or automated rotation.",
@@ -161,7 +161,7 @@ const nistControls: NISTControl[] = [
     securityRuleSnippet: `match /audit_events/{eventId} {\n  allow create: if request.auth != null\n    && request.resource.data.actor == request.auth.uid;\n  allow update, delete: if false;\n}`,
   },
   {
-    id: "PR.AA-01",
+    id: "PR.AA-03",
     family: "Identity (CSF 2.0 reference)",
     title: "Authentication check (example)",
     framework: "NIST CSF 2.0 (reference)",

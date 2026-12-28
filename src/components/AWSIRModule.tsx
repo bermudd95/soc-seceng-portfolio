@@ -6,19 +6,19 @@ export default function AWSIRModule() {
 
   const STEPS = [
     {
-      title: "1. Finding intake (lab)",
+      title: "1. GuardDuty finding intake",
       detail:
-        "Lab scenario centered on a GuardDuty-style UnauthorizedAccess / IAM credential finding. Triage notes treat it as a case to investigate—not a live production ticket.",
+        "Reviewed a synthetic GuardDuty UnauthorizedAccess finding (sample JSON in the lab repo) for anomalous IAM activity on principal dev-analyst.",
     },
     {
       title: "2. CloudTrail correlation & timeline",
       detail:
-        "Correlated the finding narrative with CloudTrail-style event sequences in the lab materials (identity checks, key activity, follow-on API calls) to build a timeline for the write-up.",
+        "Correlated the finding with sample CloudTrail event history in the repo: unexpected source IP, secondary access key creation, AdministratorAccess attachment, and S3 enumeration APIs.",
     },
     {
-      title: "3. Documented response options",
+      title: "3. Containment documentation & report",
       detail:
-        "Lab write-up documents expected containment options (restrict the principal, revoke sessions, rotate keys) and records IOCs plus MITRE ATT&CK mapping in INCIDENT-REPORT.md. Steps are documented for the exercise—not claimed as actions on a live breached account.",
+        "Documented containment options (restrict principal, delete keys, detach policy), IOCs, and MITRE ATT&CK mapping in INCIDENT-REPORT.md. Educational lab—no production account was compromised.",
     },
   ];
 
@@ -27,17 +27,17 @@ export default function AWSIRModule() {
       <div className="bg-soc-card border border-soc-border p-4 sm:p-6 rounded-xl flex flex-col gap-4">
         <div className="min-w-0">
           <p className="text-[10px] font-mono uppercase tracking-wider text-soc-cyan mb-1">
-            Lab simulation · portfolio write-up
+            Lab · synthetic findings
           </p>
           <h2 className="text-base sm:text-xl font-bold text-white flex items-start gap-2 mb-2 font-mono">
             <Cloud className="w-5 h-5 text-soc-cyan shrink-0 mt-0.5" />
             <span className="break-words leading-snug">AWS GuardDuty & CloudTrail IR Lab</span>
           </h2>
           <p className="text-slate-400 text-sm leading-relaxed break-words">
-            Hands-on <strong className="text-slate-300 font-medium">lab</strong> case: investigate a
-            GuardDuty-oriented IAM finding with CloudTrail-style evidence, document timeline and
-            containment options, and produce a formal report with ATT&CK mapping. Not a claim of a
-            production incident handled for a customer account.
+            Cloud identity IR lab using a <strong className="text-slate-300 font-medium">synthetic</strong>{" "}
+            GuardDuty finding and sample CloudTrail event history checked into the repository. Walks triage,
+            timeline, containment documentation, and a formal report with ATT&CK mapping. Placeholders only—no
+            production account was compromised for this exercise.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-2 w-full">
@@ -57,7 +57,7 @@ export default function AWSIRModule() {
             className="flex items-center justify-center gap-2 bg-soc-bg border border-soc-border hover:border-soc-emerald px-3 py-2.5 rounded-lg font-mono text-xs text-slate-300 hover:text-white transition-colors w-full sm:w-auto"
           >
             <FileText className="w-3.5 h-3.5 text-soc-emerald shrink-0" />
-            <span>Incident report (lab)</span>
+            <span>Incident report</span>
           </a>
         </div>
       </div>
@@ -81,7 +81,6 @@ export default function AWSIRModule() {
           {STEPS.map((step, idx) => {
             const isCurrent = idx === activeStep;
             const isPassed = idx < activeStep;
-
             return (
               <div
                 key={step.title}
@@ -117,8 +116,7 @@ export default function AWSIRModule() {
         {activeStep === STEPS.length - 1 && (
           <div className="pt-2 border-t border-soc-border/60">
             <p className="text-xs text-slate-400 font-mono mb-3 break-words leading-relaxed">
-              Full lab write-up in the repository: summary, IOCs, timeline, ATT&CK mapping, and evidence
-              index. How the finding was produced is documented in that repo (lab/sample materials).
+              Full write-up: summary, IOCs, timeline, ATT&CK mapping, and evidence index in the repository.
             </p>
             <a
               href="https://github.com/bermudd95/aws-cloudtrail-guardduty-incident-response/blob/main/INCIDENT-REPORT.md"

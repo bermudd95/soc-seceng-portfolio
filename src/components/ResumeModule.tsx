@@ -1,10 +1,7 @@
 import React from "react";
 import { FileText, ExternalLink } from "lucide-react";
 
-/**
- * Portfolio resume view — privacy-safe (email / LinkedIn / GitHub only).
- * Wording matches corrected claims; replace public/Danny_Bermudez_Resume.pdf separately.
- */
+/** Portfolio resume view — email / LinkedIn / GitHub only (no phone). */
 export default function ResumeModule() {
   return (
     <div className="space-y-6 text-slate-200 max-w-full overflow-x-hidden">
@@ -15,7 +12,7 @@ export default function ResumeModule() {
             <span>Curriculum Vitae</span>
           </h1>
           <p className="text-slate-400 text-sm mt-1">
-            Security operations &amp; investigations — portfolio-safe version (no phone number)
+            Security operations &amp; investigations — public version (email / LinkedIn / GitHub)
           </p>
         </div>
         <a
@@ -44,20 +41,16 @@ export default function ResumeModule() {
               Portfolio
             </a>
           </p>
-          <p className="text-[11px] text-slate-500 leading-relaxed">
-            Location available on request. This page is a public summary; application materials may
-            include additional detail.
-          </p>
         </header>
 
         <section className="space-y-2">
           <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">Summary</h3>
           <p className="text-sm text-slate-300 leading-relaxed">
-            Investigations and security operations background: multi-year loss-prevention case work
-            (CCTV/POS correlation, evidence packages) and 24×7 emergency/security incident coordination
-            supporting a large corporate environment. B.S. Cybersecurity expected January 2027. Portfolio
-            labs practice SIEM-style investigation, cloud identity IR documentation, and multi-source case
-            workflows. Targeting security operations, investigations, and related analyst roles.
+            Incident response and investigations professional with 3+ years coordinating 24×7 emergency
+            and security incident response at Amazon (via SIS)—2,000+ incidents annually—and 7 years of
+            loss-prevention investigations (evidence packages for legal, HR, and law enforcement). B.S.
+            Cybersecurity expected January 2027. Portfolio labs cover SIEM investigation, cloud identity
+            IR, and multi-source case workflows.
           </p>
         </section>
 
@@ -70,19 +63,19 @@ export default function ResumeModule() {
             />
             <SkillRow
               label="Investigations"
-              value="CCTV and POS/transaction correlation, evidence packages, case documentation, theft and fraud pattern analysis, report writing"
+              value="CCTV and POS correlation, evidence packages, case documentation, theft and fraud pattern analysis, report writing"
             />
             <SkillRow
-              label="Detection practice (labs)"
-              value="Log correlation, alert triage notes, timelines, MITRE ATT&CK mapping; Elastic, Splunk lab work; KQL/EQL/SPL practice; AWS CloudTrail/GuardDuty lab write-ups"
+              label="Detection & analysis (labs)"
+              value="Log correlation, alert triage, timelines, MITRE ATT&CK; Elastic, Splunk, KQL, EQL, SPL; AWS CloudTrail, GuardDuty"
             />
             <SkillRow
               label="Data & scripting"
-              value="SQL (SQLite), Python, Excel, TypeScript/JavaScript, PowerShell, Bash, Git"
+              value="SQL (SQLite), Python, Excel, TypeScript/JavaScript, PowerShell, Bash, Git, GitHub Actions"
             />
             <SkillRow
-              label="AppSec exposure"
-              value="RBAC, MFA, auth flows, OWASP-oriented review in software projects"
+              label="AppSec"
+              value="RBAC, MFA, auth flows, OWASP-oriented review, secrets handling"
             />
           </div>
         </section>
@@ -92,12 +85,12 @@ export default function ResumeModule() {
 
           <Job
             title="Emergency Response Operator"
-            org="Corporate security operations (via SIS)"
+            org="Amazon (via SIS)"
             dates="June 2023 – Present"
             bullets={[
-              "Coordinate response to emergency and security incidents in a 24×7 environment; escalate high-severity events per procedure and document actions with timestamps.",
+              "Coordinate response to emergency and security incidents in a 24×7 environment, handling 2,000+ incidents annually against processing-time targets; escalate high-severity events and document actions with timestamps.",
               "Wrote procedure documents and trained new operators on case handling and documentation standards.",
-              "Support access control review and camera monitoring as part of shift operations.",
+              "Support badge access review and camera monitoring as part of shift operations.",
             ]}
           />
 
@@ -106,8 +99,8 @@ export default function ResumeModule() {
             org="Purdue University Global"
             dates="May 2026 – Present"
             bullets={[
-              "Support academic lab and exercise environments: detection practice with KQL/EQL in lab settings, write-ups, and student exercise materials.",
-              "Assist with CTF-style challenges and tabletop scenarios used in coursework (approximate student reach documented under projects/education support).",
+              "Support academic lab environments with KQL/EQL detection practice, write-ups, and student exercise materials.",
+              "Assist with CTF-style challenges and tabletop scenarios used in coursework.",
             ]}
           />
 
@@ -116,7 +109,7 @@ export default function ResumeModule() {
             org="Innocelf, LLC"
             dates="February 2022 – May 2023"
             bullets={[
-              "Built 3 web applications (client-facing, public, and internal) using Python, React, Node.js, and SQL with RBAC and MFA considerations; ran weekly sprints and tracked work in Jira. Code was pushed to GitHub repositories (not a claim of separate production cloud deploys).",
+              "Built 3 web applications (client-facing, public, and internal) using Python, React, Node.js, and SQL with RBAC and MFA; ran weekly sprints and tracked work in Jira; pushed code to GitHub repositories.",
               "Performed manual application security reviews covering authentication, authorization, API restrictions, input validation, and session handling.",
             ]}
           />
@@ -126,7 +119,7 @@ export default function ResumeModule() {
             org="Freelance"
             dates="August 2019 – February 2023"
             bullets={[
-              "Built applications for multiple clients (JavaScript, Python) with authentication and safer credential handling; moved hard-coded secrets to environment variables during review.",
+              "Built applications for multiple clients (JavaScript, Python) with authentication and secure credential handling; identified 12 hard-coded secrets across 3 applications in code review and moved them to environment variables.",
             ]}
           />
 
@@ -135,9 +128,9 @@ export default function ResumeModule() {
             org="Nordstrom"
             dates="June 2019 – May 2023"
             bullets={[
-              "Investigated a high volume of security incidents (150+ in 2022) by correlating CCTV, POS logs, and behavioral indicators; prepared evidence packages for legal, HR, and law enforcement. Most Apprehensions Award and Team MVP (2022) recognized apprehension and investigation results at Nordstrom.",
+              "Investigated 150+ security incidents in 2022 by correlating CCTV, POS logs, and behavioral indicators; prepared evidence packages for legal, HR, and law enforcement. Most Apprehensions Award and Team MVP (2022).",
               "Investigated employee theft and policy issues using transaction data; documented findings for HR and leadership.",
-              "Supported peers through on-shift coaching and tabletop-style case discussion; not a formal team lead role.",
+              "Supported peers through on-shift coaching and tabletop-style case discussion.",
             ]}
           />
 
@@ -146,8 +139,8 @@ export default function ResumeModule() {
             org="Ross Stores"
             dates="May 2016 – June 2019"
             bullets={[
-              "Conducted investigations across multiple stores (50+ cases); supported recovery and store-level shrink improvement efforts.",
-              "Proposed a repeat-offender program and worked with my loss prevention manager and local police on how it was implemented; prepared evidence packages supporting prosecution where applicable.",
+              "Conducted 50+ investigations across multiple stores; supported recovery and store-level shrink improvement efforts.",
+              "Proposed a repeat-offender program and worked with my loss prevention manager and local police on implementation; prepared evidence packages supporting prosecution where applicable.",
               "Coached store-based LP associates on investigation and documentation standards.",
             ]}
           />
@@ -157,7 +150,7 @@ export default function ResumeModule() {
             org="U.S. Navy"
             dates="March 2014 – May 2016"
             bullets={[
-              "Operated and maintained shipboard sonar systems (including SQ-89 variants) in a 24/7 operational environment.",
+              "Operated and maintained shipboard sonar systems including AN/SQQ-89A(V)15 in a 24/7 operational environment.",
             ]}
           />
         </section>
@@ -165,24 +158,33 @@ export default function ResumeModule() {
         <section className="space-y-4">
           <h3 className="text-sm font-mono uppercase text-soc-emerald font-bold tracking-wider">Selected projects</h3>
           <Project
-            name="CaseFrame"
-            stack="Vite, JavaScript, Tailwind"
+            name="Blackridge SIEM Lab"
+            stack="React, Vite, synthetic telemetry"
             bullets={[
-              "Multi-source investigation workbench: intake, timeline, correlation, link view, disposition, export (synthetic demo data).",
+              "Live browser SIEM simulation with synthetic Windows/Sysmon, Cowrie, and Palo Alto-style events; search, correlation, MITRE mapping, and executive-style reports.",
+              "Converged loss-prevention module correlating synthetic badge, camera, POS, and login telemetry as investigator leads vs verified findings.",
+              "Read-only AI triage path with human approval before any action.",
+            ]}
+          />
+          <Project
+            name="Phishing Human Risk Analytics"
+            stack="SQLite, Python, unittest, GitHub Actions"
+            bullets={[
+              "SQLite workflow with a Python loader (joins, aggregation, ranked CTE) on a synthetic phishing sample: funnel rates, department failure rates, pretext susceptibility, repeat submitters; unit-tested with CI.",
             ]}
           />
           <Project
             name="AWS CloudTrail & GuardDuty IR Lab"
-            stack="Lab write-up"
+            stack="Synthetic GuardDuty + CloudTrail samples"
             bullets={[
-              "Documented lab investigation of an IAM-oriented finding with CloudTrail-style evidence, timeline, and ATT&CK mapping.",
+              "Investigated a synthetic GuardDuty IAM finding against sample CloudTrail event history; documented timeline, containment options, IOCs, and MITRE ATT&CK mapping in a formal incident report.",
             ]}
           />
           <Project
-            name="SIEM / detection labs"
-            stack="Elastic, Splunk materials, Blackridge"
+            name="CaseFrame"
+            stack="Vite, JavaScript, Tailwind"
             bullets={[
-              "Portfolio labs for search, correlation, and investigation write-ups using synthetic telemetry.",
+              "Multi-source investigation workbench: intake, timeline, correlation, link view, disposition, and JSON/Markdown export (synthetic demo data).",
             ]}
           />
         </section>
@@ -200,7 +202,7 @@ export default function ResumeModule() {
             <div className="bg-black/40 p-3 rounded border border-soc-border/60">
               <p className="font-bold text-white">Certifications</p>
               <p className="text-slate-300 mt-1">CompTIA Security+ CE</p>
-              <p className="text-slate-300">Fortinet NSE Level 3 (verify current validity; NSE credentials expire)</p>
+              <p className="text-slate-300">Fortinet NSE Level 3</p>
               <p className="text-slate-300">ISO/IEC 27001:2022 Information Security Associate (SkillFront, 2025)</p>
             </div>
           </div>

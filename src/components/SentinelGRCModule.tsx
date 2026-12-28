@@ -1,146 +1,147 @@
-import React, { useState } from 'react';
-import { FileCheck, Shield, Lock, Layers, Code2, CheckCircle2, ExternalLink } from 'lucide-react';
+import React, { useState } from "react";
+import { FileCheck, Lock, Code2, CheckCircle2, ExternalLink } from "lucide-react";
 
 interface NISTControl {
   id: string;
   family: string;
   title: string;
   framework: string;
-  status: 'Compliant' | 'Audited' | 'In Progress';
+  status: "Example" | "Draft";
   description: string;
   securityRuleSnippet: string;
 }
 
+/** Example control cards for the learning MVP UI — not a live compliance posture. */
 const nistControls: NISTControl[] = [
   {
-    id: 'AC-3',
-    family: 'Access Control',
-    title: 'Access Enforcement & Role Isolation',
-    framework: 'NIST SP 800-53 Rev. 5',
-    status: 'Compliant',
-    description: 'Enforces tenant-level data isolation restricting document reads and writes strictly to authenticated organization principals.',
-    securityRuleSnippet: `match /tenants/{tenantId}/audit_logs/{logId} {\n  allow read, write: if request.auth != null \n    && request.auth.token.tenantId == tenantId;\n}`
+    id: "AC-3",
+    family: "Access Control",
+    title: "Access Enforcement (example)",
+    framework: "NIST SP 800-53 (reference)",
+    status: "Example",
+    description:
+      "Illustrative tenant-scoped read/write pattern used while practicing Firestore-style rules in a portfolio app.",
+    securityRuleSnippet: `match /tenants/{tenantId}/items/{id} {\n  allow read, write: if request.auth != null\n    && request.auth.token.tenantId == tenantId;\n}`,
   },
   {
-    id: 'AU-2',
-    family: 'Audit and Accountability',
-    title: 'Event Logging & Tamper Mitigation',
-    framework: 'NIST SP 800-53 Rev. 5',
-    status: 'Compliant',
-    description: 'Ensures security events, policy updates, and administrative overrides generate immutable audit records.',
-    securityRuleSnippet: `match /audit_events/{eventId} {\n  allow create: if request.resource.data.keys().hasAll(['timestamp', 'actor', 'action'])\n                && request.resource.data.actor == request.auth.uid;\n  allow update, delete: if false; // Immutable audit trail\n}`
+    id: "AU-2",
+    family: "Audit and Accountability",
+    title: "Event Logging (example)",
+    framework: "NIST SP 800-53 (reference)",
+    status: "Example",
+    description:
+      "Illustrative create-only audit pattern. In a real system, rules and backend design must match the threat model.",
+    securityRuleSnippet: `match /audit_events/{eventId} {\n  allow create: if request.auth != null\n    && request.resource.data.actor == request.auth.uid;\n  allow update, delete: if false;\n}`,
   },
   {
-    id: 'PR.AA-01',
-    family: 'Identity Management (NIST CSF 2.0)',
-    title: 'Authentication & Session Integrity',
-    framework: 'NIST CSF 2.0',
-    status: 'Audited',
-    description: 'Requires multi-factor token verification and checks session expiration window prior to authorization.',
-    securityRuleSnippet: `function isAuthenticated() {\n  return request.auth != null && request.auth.token.auth_time < request.time.seconds() - 3600;\n}`
-  }
+    id: "PR.AA-01",
+    family: "Identity (CSF 2.0 reference)",
+    title: "Authentication check (example)",
+    framework: "NIST CSF 2.0 (reference)",
+    status: "Draft",
+    description:
+      "Simple helper pattern for auth presence. Session and MFA policy belong in the identity provider, not only client rules.",
+    securityRuleSnippet: `function isAuthenticated() {\n  return request.auth != null;\n}`,
+  },
 ];
 
 export default function SentinelGRCModule() {
   const [selectedControl, setSelectedControl] = useState<NISTControl>(nistControls[0]);
 
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="bg-soc-card border border-soc-border p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
+    <div className="space-y-4 sm:space-y-6 max-w-full overflow-x-hidden">
+      <div className="bg-soc-card border border-soc-border p-4 sm:p-6 rounded-xl flex flex-col gap-4">
+        <div className="min-w-0">
           <div className="flex items-center space-x-2 text-purple-400 font-mono text-xs mb-1">
-            <FileCheck className="w-4 h-4" />
-            <span>GRC_ENGINE / SENTINEL_PLATFORM</span>
+            <FileCheck className="w-4 h-4 shrink-0" />
+            <span>LEARNING MVP</span>
           </div>
-          <h2 className="text-xl font-bold text-white">SentinelGRC Automated Compliance & Policy Engine</h2>
-          <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-            Multi-tenant governance platform mapping real-time application security policies and Firestore access controls to NIST CSF 2.0 and SP 800-53 frameworks.
+          <h2 className="text-base sm:text-xl font-bold text-white leading-snug">
+            SentinelGRC — Risk Register Learning App
+          </h2>
+          <p className="text-sm text-slate-400 mt-1 leading-relaxed break-words">
+            Portfolio practice app for a risk register UI, Impact × Likelihood scoring, and example
+            access-rule snippets. Learning MVP—not an automated compliance or policy engine, and not
+            enterprise GRC SaaS.
           </p>
-              
-        </div><div className="flex items-center space-x-3">
+        </div>
+        <div className="flex flex-col sm:flex-row gap-2">
           <a
-            href="https://github.com/bermudd95/mobile-threat-triage"
+            href="https://github.com/bermudd95/sentinel-grc"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center space-x-2 bg-soc-bg border border-soc-border hover:border-soc-cyan px-3 py-2 rounded-lg font-mono text-xs text-slate-300 hover:text-white transition-colors"
+            className="flex items-center justify-center gap-2 bg-soc-bg border border-soc-border hover:border-soc-cyan px-3 py-2.5 rounded-lg font-mono text-xs text-slate-300 hover:text-white transition-colors w-full sm:w-auto"
           >
-            <ExternalLink className="w-3.5 h-3.5 text-soc-cyan" />
-            <span>GitHub Repository</span>
+            <ExternalLink className="w-3.5 h-3.5 text-soc-cyan shrink-0" />
+            <span>GitHub: sentinel-grc</span>
           </a>
-        </div>
-            
-        <div className="flex items-center space-x-2 bg-soc-bg border border-soc-border px-3 py-2 rounded-lg font-mono text-xs">
-          <Lock className="w-4 h-4 text-purple-400" />
-          <span className="text-slate-300">Policy Mode:</span>
-          <span className="text-purple-400 font-bold">Multi-Tenant Enforced</span>
+          <div className="flex items-center justify-center gap-2 bg-soc-bg border border-soc-border px-3 py-2.5 rounded-lg font-mono text-xs text-slate-400 w-full sm:w-auto">
+            <Lock className="w-4 h-4 text-purple-400 shrink-0" />
+            <span>Practice UI only</span>
+          </div>
         </div>
       </div>
 
-      {/* Main Grid: NIST Control List & Rule Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        {/* Left Column: NIST Control List */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
         <div className="lg:col-span-5 space-y-3">
-          <h3 className="text-sm font-mono text-slate-400 uppercase tracking-wider px-1">Mapped Security Controls</h3>
+          <h3 className="text-sm font-mono text-slate-400 uppercase tracking-wider px-1">
+            Example control cards
+          </h3>
           {nistControls.map((control) => {
             const isSelected = selectedControl.id === control.id;
             return (
-              <div
+              <button
+                type="button"
                 key={control.id}
                 onClick={() => setSelectedControl(control)}
-                className={`p-4 rounded-xl border transition-all cursor-pointer ${
+                className={`w-full text-left p-4 rounded-xl border transition-all ${
                   isSelected
-                    ? 'bg-soc-card border-purple-500 shadow-md shadow-purple-500/10'
-                    : 'bg-soc-card/60 border-soc-border hover:border-slate-600'
+                    ? "bg-soc-card border-purple-500 shadow-md shadow-purple-500/10"
+                    : "bg-soc-card/60 border-soc-border hover:border-slate-600"
                 }`}
               >
-                <div className="flex items-center justify-between text-xs font-mono mb-2">
-                  <span className="text-purple-400 font-bold">{control.id} • {control.family}</span>
-                  <span className="px-2 py-0.5 rounded font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                <div className="flex items-center justify-between text-xs font-mono mb-2 gap-2">
+                  <span className="text-purple-400 font-bold break-words">
+                    {control.id} · {control.family}
+                  </span>
+                  <span className="px-2 py-0.5 rounded font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30 shrink-0">
                     {control.status}
                   </span>
                 </div>
-                <div className="font-bold text-white text-sm">{control.title}</div>
+                <div className="font-bold text-white text-sm leading-snug">{control.title}</div>
                 <div className="text-xs text-slate-400 font-mono mt-1">{control.framework}</div>
-              </div>
+              </button>
             );
           })}
         </div>
 
-        {/* Right Column: Rule & Architecture Inspector */}
-        <div className="lg:col-span-7 bg-soc-card border border-soc-border rounded-xl p-6 flex flex-col justify-between">
-          <div>
-            <div className="border-b border-soc-border pb-4 mb-4">
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-xs text-purple-400 font-mono uppercase">{selectedControl.framework}</span>
-                <span className="text-xs text-slate-500 font-mono">Control ID: {selectedControl.id}</span>
-              </div>
-              <h3 className="text-lg font-bold text-white mb-2">{selectedControl.title}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">{selectedControl.description}</p>
+        <div className="lg:col-span-7 bg-soc-card border border-soc-border rounded-xl p-4 sm:p-6 flex flex-col">
+          <div className="border-b border-soc-border pb-4 mb-4">
+            <div className="flex items-center justify-between mb-1 gap-2 text-xs font-mono">
+              <span className="text-purple-400">{selectedControl.framework}</span>
+              <span className="text-slate-500">ID: {selectedControl.id}</span>
             </div>
+            <h3 className="text-lg font-bold text-white mb-2 leading-snug">{selectedControl.title}</h3>
+            <p className="text-xs text-slate-400 leading-relaxed">{selectedControl.description}</p>
+          </div>
 
-            {/* Code / Rule Viewer */}
-            <div className="mb-4">
-              <div className="flex items-center space-x-2 text-xs font-mono text-slate-400 mb-2">
-                <Code2 className="w-4 h-4 text-purple-400" />
-                <span>Enforced AppSec Security Rules (Firestore / IAM Policy):</span>
-              </div>
-              <div className="bg-black/80 rounded-lg p-4 font-mono text-xs border border-soc-border max-h-[280px] overflow-x-auto">
-                <pre className="text-purple-300">{selectedControl.securityRuleSnippet}</pre>
-              </div>
+          <div className="mb-4">
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-2">
+              <Code2 className="w-4 h-4 text-purple-400 shrink-0" />
+              <span>Example rule snippet (not deployed production rules)</span>
+            </div>
+            <div className="bg-black/80 rounded-lg p-4 font-mono text-xs border border-soc-border overflow-x-auto">
+              <pre className="text-purple-300 whitespace-pre-wrap break-words">
+                {selectedControl.securityRuleSnippet}
+              </pre>
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-soc-border flex items-center justify-between text-xs font-mono text-slate-400">
-            <span className="flex items-center space-x-1.5">
-              <CheckCircle2 className="w-4 h-4 text-soc-emerald" />
-              <span>Tenant Boundary Verified</span>
-            </span>
-            <span className="text-slate-500">Continuous Assessment</span>
+          <div className="mt-auto pt-4 border-t border-soc-border flex items-center gap-2 text-xs font-mono text-slate-400">
+            <CheckCircle2 className="w-4 h-4 text-soc-emerald shrink-0" />
+            <span>Portfolio learning app — see repo README for scope</span>
           </div>
         </div>
-
       </div>
     </div>
   );

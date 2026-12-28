@@ -16,17 +16,25 @@ export default function ResumeModule() {
             <span>Universal Resume</span>
           </h1>
           <p className="text-slate-400 text-sm mt-1">
-            Security operations &amp; investigations — public version (no phone number)
+            Security operations & investigations — public version (no phone number)
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="/Danny_Bermudez_Universal_Resume.md"
-            download
+            href="/Danny_Bermudez_Universal_Resume.pdf"
+            download="Danny_Bermudez_Universal_Resume.pdf"
             className="flex items-center gap-2 px-4 py-2.5 bg-soc-emerald/15 hover:bg-soc-emerald/25 border border-soc-emerald/40 text-soc-emerald font-bold rounded-lg transition font-mono text-xs"
           >
             <Download className="w-4 h-4" />
-            <span>Download Markdown</span>
+            <span>Download PDF</span>
+          </a>
+          <a
+            href="/Danny_Bermudez_Universal_Resume.md"
+            download
+            className="flex items-center gap-2 px-4 py-2.5 bg-black/50 hover:bg-slate-800 border border-soc-border text-slate-200 font-bold rounded-lg transition font-mono text-xs"
+          >
+            <Download className="w-4 h-4" />
+            <span>Markdown</span>
           </a>
           <a
             href="https://github.com/bermudd95"
@@ -43,7 +51,7 @@ export default function ResumeModule() {
       <article className="bg-soc-card border border-soc-border p-4 sm:p-10 rounded-xl space-y-8 shadow-2xl">
         <header className="border-b border-soc-border/60 pb-6 space-y-2">
           <h2 className="text-xl font-bold text-white tracking-tight">DANNY BERMUDEZ</h2>
-          <p className="text-slate-400 text-xs">Security Operations &amp; Investigations · Seattle area</p>
+          <p className="text-slate-400 text-xs">Security Operations & Investigations · Seattle area</p>
           <p className="text-soc-cyan font-mono text-xs break-all">bermudd95@icloud.com</p>
           <p className="text-slate-400 text-xs font-mono flex flex-wrap gap-x-3 gap-y-1">
             <a className="hover:text-soc-cyan" href="https://linkedin.com/in/danny-bermudez-81b704190" target="_blank" rel="noopener noreferrer">

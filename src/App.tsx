@@ -243,15 +243,15 @@ function OverviewModule({ setActiveTab }: { setActiveTab: (t: ActiveTab) => void
     {
       id: "about" as ActiveTab,
       title: "Operator Profile & Background",
-      desc: "Navy sonar technician, loss-prevention investigations, and 24×7 Amazon (via SIS) emergency response—plus digital correlation labs.",
-      impactMetric: "LP casework · 2,000+ incidents/year · lab projects.",
+      desc: "Navy sonar technician, loss-prevention investigations, 24×7 Amazon (via SIS) emergency response, and Purdue Global detection work-study (KQL/EQL, CTF/tabletops).",
+      impactMetric: "LP casework · 2,000+ incidents/year · 23 CTFs / 10 tabletops.",
       badge: "About",
       color: "border-soc-cyan/40 hover:border-soc-cyan",
     },
     {
       id: "resume" as ActiveTab,
       title: "Resume",
-      desc: "Selected highlights plus PDF and Word downloads for the full experience timeline.",
+      desc: "Selected highlights plus PDF and Word downloads (Cyber Intel Risk resume) for the full experience timeline.",
       impactMetric: "PDF · Word downloads available.",
       badge: "Resume",
       color: "border-soc-emerald/40 hover:border-soc-emerald",
@@ -339,9 +339,9 @@ function OverviewModule({ setActiveTab }: { setActiveTab: (t: ActiveTab) => void
           Security Operations & Investigations
         </h1>
         <p className="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
-          Operator background in 24×7 incident coordination and retail investigations, with lab projects in SIEM
-          correlation, multi-source case workflows, and cloud identity IR. Lab work uses synthetic data unless a page
-          says otherwise.
+          Operator background in 24×7 incident coordination and retail investigations, Purdue Global detection
+          work-study (KQL/EQL, ATT&CK, CTF content), and lab projects in SIEM correlation, multi-source case workflows,
+          and cloud identity IR. Lab work uses synthetic data unless a page says otherwise.
         </p>
       </div>
 

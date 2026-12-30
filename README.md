@@ -41,8 +41,8 @@ CI runs lint, tests, and build from `.github/workflows/ci.yml` on `main`.
 
 The Resume tab serves privacy-safe files from `public/`:
 
-- `Danny_Bermudez_Universal_Resume.pdf`
-- `Danny_Bermudez_Universal_Resume.docx`
+- `Danny_Bermudez_Cyber_Intel_Risk_Resume.pdf`
+- `Danny_Bermudez_Cyber_Intel_Risk_Resume.docx`
 
 Email / LinkedIn / GitHub only (no phone on the public site).
 

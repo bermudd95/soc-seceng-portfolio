@@ -3,6 +3,7 @@ import { FileText, Download, ExternalLink } from "lucide-react";
 
 /**
  * Resume snapshot — full experience in PDF / Word downloads.
+ * Privacy: no phone on the public site (email / LinkedIn / GitHub only).
  */
 export default function ResumeModule() {
   return (
@@ -14,21 +15,21 @@ export default function ResumeModule() {
             <span>Resume</span>
           </h1>
           <p className="text-slate-400 text-sm mt-1">
-            Security operations & investigations · Seattle area
+            Security operations, investigations & detection practice · Seattle area
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="/Danny_Bermudez_Universal_Resume.pdf"
-            download="Danny_Bermudez_Universal_Resume.pdf"
+            href="/Danny_Bermudez_Cyber_Intel_Risk_Resume.pdf"
+            download="Danny_Bermudez_Cyber_Intel_Risk_Resume.pdf"
             className="flex items-center gap-2 px-4 py-2.5 bg-soc-emerald/15 hover:bg-soc-emerald/25 border border-soc-emerald/40 text-soc-emerald font-bold rounded-lg transition font-mono text-xs"
           >
             <Download className="w-4 h-4" />
             <span>Download PDF</span>
           </a>
           <a
-            href="/Danny_Bermudez_Universal_Resume.docx"
-            download="Danny_Bermudez_Universal_Resume.docx"
+            href="/Danny_Bermudez_Cyber_Intel_Risk_Resume.docx"
+            download="Danny_Bermudez_Cyber_Intel_Risk_Resume.docx"
             className="flex items-center gap-2 px-4 py-2.5 bg-black/50 hover:bg-slate-800 border border-soc-border text-slate-200 font-bold rounded-lg transition font-mono text-xs"
           >
             <Download className="w-4 h-4" />
@@ -69,16 +70,16 @@ export default function ResumeModule() {
           </p>
           <p className="text-sm text-slate-400 leading-relaxed pt-1">
             Snapshot of selected highlights. Download the PDF or Word file for full experience, projects, and
-            education detail.
+            education detail. Phone is omitted on this public page.
           </p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { value: "2,000+", label: "Incidents / year (ops)" },
-            { value: "150+", label: "Investigations (2022)" },
-            { value: "7 yrs", label: "LP investigations" },
-            { value: "3.98", label: "GPA · B.S. Cyber (exp. 2027)" },
+            { value: "150+", label: "Apprehensions (Nordstrom)" },
+            { value: "23 / 10", label: "CTF challenges / tabletops" },
+            { value: "3.98", label: "GPA · B.S. Cyber (Jan 2027)" },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -96,15 +97,16 @@ export default function ResumeModule() {
           </h3>
           <ul className="space-y-2.5 text-sm text-slate-300">
             {[
-              "24×7 emergency and security incident coordination at Amazon (via SIS), including escalation, documentation, and operator training.",
-              "Nordstrom Asset Protection: high-volume case work with CCTV/POS correlation and evidence packages; Most Apprehensions Award and Team MVP (2022).",
-              "Ross Stores: multi-store investigations; proposed a repeat-offender program and worked with LP management and local police on implementation.",
-              "Software and appsec exposure: web apps with RBAC/MFA, application security reviews, and secrets remediation in code review.",
+              "24×7 emergency and security incident coordination at Amazon (via SIS): 2,000+ incidents/year, Lenel OnGuard badge review, camera correlation, and weekly access/alarm audits across 140+ sites.",
+              "Cybersecurity Developer (work-study, Purdue Global): KQL/EQL detection rules mapped to MITRE ATT&CK; Tier 2/3 lab escalation; 23 CTF challenges and 10 tabletops for 450+ students (91% positive feedback); APT TTP research write-ups.",
+              "Nordstrom Asset Protection: 150+ apprehensions, 13+ case files for interviews/prosecution, $85K+ recovered; Most Apprehensions Award and Team MVP (2022); led a team of 5 agents.",
+              "Ross Stores Senior LP: 200+ insider theft/fraud cases across 3 stores; co-developed a repeat-offender program with local police (piloted, then adopted company-wide); led 15+ agents; reversed shrink at all 3 stores.",
+              "Software/appsec: 3 production web apps with RBAC/MFA (Innocelf); identified and remediated 12 hard-coded secrets in code review.",
               "Portfolio labs (synthetic data): Blackridge SIEM Lab, CaseFrame multi-source investigations, Phishing Human Risk Analytics, AWS GuardDuty/CloudTrail IR write-up.",
-              "U.S. Navy Sonar Technician — operated and maintained shipboard systems including AN/SQQ-89A(V)15 in a 24/7 environment.",
-              "CompTIA Security+ CE · Fortinet NSE Level 3 · ISO/IEC 27001:2022 Information Security Associate.",
+              "U.S. Navy Sonar Technician — AN/SQQ-89A(V)15 operations/maintenance (95%+ uptime); held DoD Secret clearance (inactive since 2016).",
+              "CompTIA Security+ CE · Fortinet NSE Level 3 · ISO/IEC 27001:2022 Information Security Associate (SkillFront, 2025). B.S. Cybersecurity, GPA 3.98 (expected January 2027).",
             ].map((line) => (
-              <li key={line.slice(0, 40)} className="flex items-start gap-2">
+              <li key={line.slice(0, 48)} className="flex items-start gap-2">
                 <span className="text-soc-emerald font-mono shrink-0 mt-0.5" aria-hidden>
                   ·
                 </span>

@@ -15,6 +15,7 @@ import {
   Briefcase,
   TrendingUp,
   Network,
+  FileSearch,
 } from "lucide-react";
 
 import AWSIRModule from "./components/AWSIRModule";
@@ -23,6 +24,7 @@ import ApexIntelModule from "./components/ApexIntelModule";
 import SentinelGRCModule from "./components/SentinelGRCModule";
 import MobileTriageModule from "./components/MobileTriageModule";
 import CaseFrameModule from "./components/CaseFrameModule";
+import BuyerFraudIntelModule from "./components/BuyerFraudIntelModule";
 import ContactModule from "./components/ContactModule";
 import AboutModule from "./components/AboutModule";
 import ResumeModule from "./components/ResumeModule";
@@ -35,6 +37,7 @@ type ActiveTab =
   | "aws-ir"
   | "siem-suite"
   | "apex-intel"
+  | "buyer-fraud"
   | "sentinel-grc"
   | "resume"
   | "contact";
@@ -47,6 +50,7 @@ const TAB_IDS: ActiveTab[] = [
   "aws-ir",
   "siem-suite",
   "apex-intel",
+  "buyer-fraud",
   "sentinel-grc",
   "resume",
   "contact",
@@ -95,6 +99,8 @@ export default function App() {
         return <SIEMSuiteModule />;
       case "apex-intel":
         return <ApexIntelModule />;
+      case "buyer-fraud":
+        return <BuyerFraudIntelModule />;
       case "sentinel-grc":
         return <SentinelGRCModule />;
       case "resume":
@@ -112,6 +118,7 @@ export default function App() {
     { id: "siem-suite" as ActiveTab, label: "SIEM Suite", icon: Terminal },
     { id: "aws-ir" as ActiveTab, label: "AWS IR", icon: Cloud },
     { id: "caseframe" as ActiveTab, label: "CaseFrame", icon: Briefcase },
+    { id: "buyer-fraud" as ActiveTab, label: "Buyer Fraud", icon: FileSearch },
     { id: "mobile-triage" as ActiveTab, label: "Mobile", icon: Smartphone },
     { id: "apex-intel" as ActiveTab, label: "ApexIntel", icon: Network },
     { id: "sentinel-grc" as ActiveTab, label: "GRC", icon: FileCheck },
@@ -239,6 +246,14 @@ function OverviewModule({ setActiveTab }: { setActiveTab: (t: ActiveTab) => void
       impactMetric: "Live demo · Vite + Tailwind.",
       badge: "Investigations",
       color: "border-soc-emerald/40 hover:border-soc-emerald",
+    },
+    {
+      id: "buyer-fraud" as ActiveTab,
+      title: "Buyer Fraud Threat Intelligence",
+      desc: "Synthetic ATO → possible refund/return abuse case study: scenario, OSINT notes, confidence-tiered profile, intel report, event CSV, pattern-analysis script.",
+      impactMetric: "Investigations / buyer risk portfolio proof.",
+      badge: "Threat intel",
+      color: "border-soc-amber/40 hover:border-soc-amber",
     },
     {
       id: "about" as ActiveTab,

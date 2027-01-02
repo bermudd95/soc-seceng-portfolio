@@ -16,6 +16,7 @@ import {
   TrendingUp,
   Network,
   FileSearch,
+  CalendarDays,
 } from "lucide-react";
 
 import AWSIRModule from "./components/AWSIRModule";
@@ -25,6 +26,7 @@ import SentinelGRCModule from "./components/SentinelGRCModule";
 import MobileTriageModule from "./components/MobileTriageModule";
 import CaseFrameModule from "./components/CaseFrameModule";
 import BuyerFraudIntelModule from "./components/BuyerFraudIntelModule";
+import CrisisExerciseModule from "./components/CrisisExerciseModule";
 import ContactModule from "./components/ContactModule";
 import AboutModule from "./components/AboutModule";
 import ResumeModule from "./components/ResumeModule";
@@ -38,6 +40,7 @@ type ActiveTab =
   | "siem-suite"
   | "apex-intel"
   | "buyer-fraud"
+  | "crisis-exercise"
   | "sentinel-grc"
   | "resume"
   | "contact";
@@ -51,6 +54,7 @@ const TAB_IDS: ActiveTab[] = [
   "siem-suite",
   "apex-intel",
   "buyer-fraud",
+  "crisis-exercise",
   "sentinel-grc",
   "resume",
   "contact",
@@ -101,6 +105,8 @@ export default function App() {
         return <ApexIntelModule />;
       case "buyer-fraud":
         return <BuyerFraudIntelModule />;
+      case "crisis-exercise":
+        return <CrisisExerciseModule />;
       case "sentinel-grc":
         return <SentinelGRCModule />;
       case "resume":
@@ -118,6 +124,7 @@ export default function App() {
     { id: "siem-suite" as ActiveTab, label: "SIEM Suite", icon: Terminal },
     { id: "aws-ir" as ActiveTab, label: "AWS IR", icon: Cloud },
     { id: "caseframe" as ActiveTab, label: "CaseFrame", icon: Briefcase },
+    { id: "crisis-exercise" as ActiveTab, label: "Crisis Ex.", icon: CalendarDays },
     { id: "buyer-fraud" as ActiveTab, label: "Buyer Fraud", icon: FileSearch },
     { id: "mobile-triage" as ActiveTab, label: "Mobile", icon: Smartphone },
     { id: "apex-intel" as ActiveTab, label: "ApexIntel", icon: Network },
@@ -246,6 +253,14 @@ function OverviewModule({ setActiveTab }: { setActiveTab: (t: ActiveTab) => void
       impactMetric: "Live demo · Vite + Tailwind.",
       badge: "Investigations",
       color: "border-soc-emerald/40 hover:border-soc-emerald",
+    },
+    {
+      id: "crisis-exercise" as ActiveTab,
+      title: "NA Crisis Exercise Lab",
+      desc: "Regional crisis exercising program MVP: property-type schedule, tabletop inject runner, stakeholder notes, AAR & readiness KPIs (synthetic).",
+      impactMetric: "FEMA IS-100/120–informed · live demo.",
+      badge: "Crisis / protective",
+      color: "border-soc-amber/40 hover:border-soc-amber",
     },
     {
       id: "buyer-fraud" as ActiveTab,
